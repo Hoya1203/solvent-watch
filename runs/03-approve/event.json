@@ -1,0 +1,16 @@
+{
+  "run_id": "03-approve",
+  "event_id": "ev-03",
+  "kind": "approval",
+  "received_at": "2027-01-01T21:32:00+09:00",
+  "as_of": "2027-01-01",
+  "draft_id": "draft-20270101090500-skt-통신요금-자동이체",
+  "decision_note": "보내줘",
+  "decisions": [
+    {
+      "tool": "send_draft",
+      "decision": "approve",
+      "message": ""
+    }
+  ]
+}

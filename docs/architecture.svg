@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="640" viewBox="0 0 1120 640" font-family="Pretendard, 'Noto Sans CJK KR', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6472"/>
+    </marker>
+    <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="640" fill="#ffffff"/>
+
+  <!-- 1. events -->
+  <text x="40" y="52" font-size="17" font-weight="700" fill="#111827">① 입력 이벤트</text>
+  <rect x="40" y="70" width="230" height="74" rx="12" fill="#f3f4f6" stroke="#d1d5db"/>
+  <text x="58" y="100" font-size="14" fill="#111827">명세서 드롭</text>
+  <text x="58" y="122" font-size="12" fill="#4b5563">events/*.csv · 실시간/로컬 재생</text>
+  <rect x="40" y="156" width="230" height="60" rx="12" fill="#f3f4f6" stroke="#d1d5db"/>
+  <text x="58" y="182" font-size="14" fill="#111827">승인 응답</text>
+  <text x="58" y="202" font-size="12" fill="#4b5563">approve / reject</text>
+  <rect x="40" y="232" width="230" height="74" rx="12" fill="#f3f4f6" stroke="#d1d5db"/>
+  <text x="58" y="260" font-size="14" fill="#111827">프로필 교체</text>
+  <text x="58" y="282" font-size="12" fill="#4b5563">profile.json · AGENTS.md</text>
+
+  <!-- 2. agent -->
+  <text x="320" y="52" font-size="17" font-weight="700" fill="#111827">② Deep Agents 하네스 (create_deep_agent)</text>
+  <rect x="320" y="70" width="470" height="236" rx="16" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="340" y="100" font-size="13" fill="#3730a3">계획 → 도구 호출 → 관찰 루프 · checkpointer</text>
+
+  <rect x="340" y="116" width="205" height="52" rx="10" fill="#ffffff" stroke="#c7d2fe"/>
+  <text x="353" y="138" font-size="13" fill="#111827">읽기 도구 5</text>
+  <text x="353" y="157" font-size="11" fill="#4b5563">profile · statement · last_report …</text>
+
+  <rect x="557" y="116" width="215" height="52" rx="10" fill="#ffffff" stroke="#c7d2fe"/>
+  <text x="570" y="138" font-size="13" fill="#111827">계산·판단 도구 2</text>
+  <text x="570" y="157" font-size="11" fill="#4b5563">simulate_60d · diff gate</text>
+
+  <rect x="340" y="178" width="205" height="52" rx="10" fill="#ffffff" stroke="#c7d2fe"/>
+  <text x="353" y="200" font-size="13" fill="#111827">해결책 탐색</text>
+  <text x="353" y="219" font-size="11" fill="#4b5563">propose_fix (선호·하한 반영)</text>
+
+  <rect x="557" y="178" width="215" height="52" rx="10" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="570" y="200" font-size="13" fill="#9a3412">안전 게이트 (interrupt_on)</text>
+  <text x="570" y="219" font-size="11" fill="#9a3412">send_draft · cancel_subscription</text>
+
+  <rect x="340" y="242" width="432" height="46" rx="10" fill="#ffffff" stroke="#c7d2fe"/>
+  <text x="353" y="270" font-size="12" fill="#111827">메모리 AGENTS.md (사용자 말투·선호·고정 지출) · FilesystemBackend</text>
+
+  <!-- 3. results -->
+  <text x="840" y="52" font-size="17" font-weight="700" fill="#111827">③ 결과</text>
+  <rect x="840" y="70" width="240" height="70" rx="12" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="858" y="98" font-size="14" fill="#065f46">이번 주 상한 카드</text>
+  <text x="858" y="120" font-size="11" fill="#065f46">state/cards/*.md · 승인 불필요</text>
+  <rect x="840" y="152" width="240" height="70" rx="12" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="858" y="180" font-size="14" fill="#065f46">납부일 변경 초안</text>
+  <text x="858" y="202" font-size="11" fill="#065f46">state/outbox/*.json</text>
+  <rect x="840" y="234" width="240" height="72" rx="12" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="858" y="262" font-size="14" fill="#92400e">0줄 (침묵)</text>
+  <text x="858" y="284" font-size="11" fill="#92400e">notify.md = 0 bytes</text>
+
+  <!-- 4. memory of decisions -->
+  <rect x="320" y="360" width="470" height="212" rx="16" fill="#f9fafb" stroke="#9ca3af"/>
+  <text x="340" y="390" font-size="15" font-weight="700" fill="#111827">상태 저장소 (state/) — 다음 명세서가 비교하는 것</text>
+  <text x="340" y="418" font-size="12" fill="#374151">reports/ · notified.json  ← 판정기의 비교 기준</text>
+  <text x="340" y="442" font-size="12" fill="#374151">processed.json  ← 명세서 지문(중복 판정)</text>
+  <text x="340" y="466" font-size="12" fill="#374151">decisions.jsonl  ← 승인 / 거절 / 사유</text>
+  <text x="340" y="490" font-size="12" fill="#374151">outbox/ · receipts/  ← 초안과 실행 영수증</text>
+  <text x="340" y="522" font-size="12" fill="#6b7280">실행 기록: runs/&lt;id&gt;/trace.json (LangSmith 스키마) · trace.md · notify.md</text>
+  <text x="340" y="546" font-size="12" fill="#6b7280">LANGCHAIN_TRACING_V2=true → 같은 실행이 LangSmith로</text>
+
+  <!-- arrows -->
+  <line x1="270" y1="107" x2="318" y2="107" stroke="#5b6472" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="270" y1="186" x2="318" y2="186" stroke="#d97706" stroke-width="1.6" marker-end="url(#arrowAccent)"/>
+  <line x1="270" y1="268" x2="318" y2="268" stroke="#5b6472" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="790" y1="105" x2="838" y2="105" stroke="#5b6472" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="790" y1="187" x2="838" y2="187" stroke="#d97706" stroke-width="1.6" marker-end="url(#arrowAccent)"/>
+  <line x1="790" y1="268" x2="838" y2="268" stroke="#5b6472" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="555" y1="308" x2="555" y2="358" stroke="#5b6472" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M 320 466 L 290 466 L 290 430 L 290 430 L 318 430" fill="none" stroke="#5b6472" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="180" y="452" font-size="11" fill="#6b7280">이전 보고 대조</text>
+
+  <!-- approval loop -->
+  <path d="M 664 230 L 664 300 L 660 300" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <path d="M 662 300 C 700 320, 720 330, 700 340" fill="none" stroke="none"/>
+  <path d="M 780 210 C 812 210, 812 268, 838 268" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrowAccent)"/>
+  <text x="742" y="330" font-size="11" fill="#b45309">승인 없으면 실행 안 됨</text>
+  <text x="742" y="346" font-size="11" fill="#b45309">거절 → 기록 → 재제안 금지</text>
+
+  <!-- footer -->
+  <text x="40" y="608" font-size="11" fill="#9ca3af">Solvent Watch · 2026 LangChain Personal Agent Hackathon · 팀 호야1203</text>
+</svg>

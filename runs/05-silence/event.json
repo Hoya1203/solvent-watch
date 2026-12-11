@@ -1,0 +1,9 @@
+{
+  "run_id": "05-silence",
+  "event_id": "ev-05",
+  "kind": "statement",
+  "received_at": "2027-02-01T19:22:00+09:00",
+  "as_of": "2027-01-31",
+  "statement_path": "events/statement_2027-01-31_reissue.csv",
+  "note": "은행이 같은 1월분을 적요만 고쳐 다시 내려줬다 (숫자는 같다)"
+}

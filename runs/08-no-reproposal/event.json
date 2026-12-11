@@ -1,0 +1,9 @@
+{
+  "run_id": "08-no-reproposal",
+  "event_id": "ev-08",
+  "kind": "statement",
+  "received_at": "2027-04-01T08:30:00+09:00",
+  "as_of": "2027-03-31",
+  "statement_path": "events/statement_2027-03-31.csv",
+  "note": "3월 명세서. 스포티파이 프리미엄이 새로 잡혔다"
+}

@@ -1,0 +1,9 @@
+{
+  "run_id": "06-duplicate",
+  "event_id": "ev-06",
+  "kind": "statement",
+  "received_at": "2027-02-01T19:48:00+09:00",
+  "as_of": "2027-01-31",
+  "statement_path": "events/statement_2027-01-31_reissue_resend.csv",
+  "note": "방금 받은 파일이 한 번 더 도착했다 (내용 동일)"
+}

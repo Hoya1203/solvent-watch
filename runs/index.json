@@ -1,0 +1,66 @@
+[
+  {
+    "run_id": "01-baseline",
+    "decision": "baseline",
+    "notify_lines": 0,
+    "event": "ev-01",
+    "kind": "statement",
+    "statement": "events/statement_2026-11-30.csv"
+  },
+  {
+    "run_id": "02-alert",
+    "decision": "alert",
+    "notify_lines": 9,
+    "event": "ev-02",
+    "kind": "statement",
+    "statement": "events/statement_2026-12-31.csv"
+  },
+  {
+    "run_id": "03-approve",
+    "decision": "approved",
+    "notify_lines": 2,
+    "event": "ev-03",
+    "kind": "approval",
+    "statement": null
+  },
+  {
+    "run_id": "04-resolved",
+    "decision": "resolved",
+    "notify_lines": 1,
+    "event": "ev-04",
+    "kind": "statement",
+    "statement": "events/statement_2027-01-31.csv"
+  },
+  {
+    "run_id": "05-silence",
+    "decision": "silence",
+    "notify_lines": 0,
+    "event": "ev-05",
+    "kind": "statement",
+    "statement": "events/statement_2027-01-31_reissue.csv"
+  },
+  {
+    "run_id": "06-duplicate",
+    "decision": "duplicate",
+    "notify_lines": 0,
+    "event": "ev-06",
+    "kind": "statement",
+    "statement": "events/statement_2027-01-31_reissue_resend.csv"
+  },
+  {
+    "run_id": "07-reject",
+    "decision": "alert",
+    "notify_lines": 7,
+    "event": "ev-07",
+    "kind": "statement",
+    "statement": "events/statement_2027-02-28.csv"
+  },
+  {
+    "run_id": "08-no-reproposal",
+    "decision": "alert",
+    "notify_lines": 6,
+    "event": "ev-08",
+    "kind": "statement",
+    "statement": "events/statement_2027-03-31.csv"
+  }
+]

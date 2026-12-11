@@ -1,0 +1,156 @@
+{
+  "id": "f1964843-383d-4010-ad7e-c1efc2c956b7",
+  "run_id": "03-approve",
+  "name": "solvent-watch/03-approve",
+  "run_type": "chain",
+  "start_time": "2027-01-01T12:32:00.000Z",
+  "end_time": "2027-01-01T12:32:06.000Z",
+  "inputs": {
+    "event": {
+      "event_id": "ev-03",
+      "kind": "approval",
+      "received_at": "2027-01-01T21:32:00+09:00",
+      "as_of": "2027-01-01",
+      "draft_id": "draft-20270101090500-skt-통신요금-자동이체"
+    }
+  },
+  "outputs": {
+    "decision": "approved",
+    "notify_lines": 2,
+    "notify": "보냈습니다: SKT 통신요금 자동이체 고객센터 1:1 문의 · SKT 통신요금 자동이체 납부일 변경 요청\n영수증 rcpt-draft-20270101090500-skt-통신요금-자동이체",
+    "reasons": [],
+    "resolved": [],
+    "suppressed": []
+  },
+  "extra": {
+    "session_name": "solvent-watch",
+    "schema": "langsmith-run-tree/1",
+    "step_count": 6,
+    "event_kind": "approval",
+    "profile": "profile.json",
+    "pending_approvals": [],
+    "artifacts": [],
+    "statement_fingerprint": null,
+    "model": "local-policy"
+  },
+  "child_runs": [
+    {
+      "id": "12d5c89e-9802-4938-adfc-cf6769b426d0",
+      "name": "policy-decision",
+      "run_type": "llm",
+      "start_time": "2027-01-01T12:32:01.700Z",
+      "end_time": "2027-01-01T12:32:02.100Z",
+      "inputs": {
+        "step": 2,
+        "last_verdict": null
+      },
+      "outputs": {
+        "tool_calls": [
+          {
+            "name": "read_profile",
+            "args": {}
+          }
+        ]
+      },
+      "extra": {
+        "model": "local-policy (deterministic)",
+        "step": 2
+      }
+    },
+    {
+      "id": "a7000716-478f-47b5-8479-994159a8c777",
+      "name": "read_profile",
+      "run_type": "tool",
+      "start_time": "2027-01-01T12:32:02.550Z",
+      "end_time": "2027-01-01T12:32:03.070Z",
+      "inputs": {
+        "args": {}
+      },
+      "outputs": {
+        "result": "{\n  \"source\": \"profile.json\",\n  \"name\": \"이주호\",\n  \"monthly_savings_target_krw\": 150000,\n  \"income\": {\n    \"payday_window\": [\n      5,\n      22\n    ],\n    \"reliability\": 0.82,\n    \"note\": \"아르바이트 급여는 6일·21일 전후로 두 번 들어오지만 하루이틀 밀리는 일이 잦다.\"\n  },\n  \"preferences\": {\n    \"subscription_cancel\": \"last_resort\",\n    \"ranked_actions\": [\n      \"bill_date_shift\",\n      \"spending_cap\",\n      \"plan_downgrade\",\n      \"cancel\"\n    ],\n    \"max_actions_per_alert\": 2,\n    \"weekly_cap_floor_krw\": 70000,\n    \"note\": \"구독은 공부·생활에 쓰는 것이라 마지막 수단으로만 끊고, 결제일·납부일 조정을 먼저 본다.\"\n  },\n  \"silence\": {\n    \"zero_date_shift_days\": 3,\n    \"min_price_increase_krw\": 1000,\n    \"min_price_increase_pct\": 0.03,\n    \"alert_on_savings_goal\": true\n  },\n  \"channel\": {\n    \"email\": \"\",\n    \"quiet_hours\": [\n      23,\n      7\n    ],\n    \"primary\": \"고객센터 1:1 문의 메시지\"\n  },\n  \"team\": \"호야1203\",\n  \"about\": \"동아대학교 컴퓨터공학·금융학 복수전공, 손정보쌈 부산화명점 아르바이트\"\n}"
+      },
+      "status": "success",
+      "extra": {
+        "tool_call_id": "call-planner-0"
+      }
+    },
+    {
+      "id": "681f6838-936e-49a1-a155-31b6b3d645e3",
+      "name": "policy-decision",
+      "run_type": "llm",
+      "start_time": "2027-01-01T12:32:03.400Z",
+      "end_time": "2027-01-01T12:32:03.800Z",
+      "inputs": {
+        "step": 4,
+        "last_verdict": null
+      },
+      "outputs": {
+        "tool_calls": [
+          {
+            "name": "send_draft",
+            "args": {
+              "draft_id": "draft-20270101090500-skt-통신요금-자동이체"
+            }
+          }
+        ]
+      },
+      "extra": {
+        "model": "local-policy (deterministic)",
+        "step": 4
+      }
+    },
+    {
+      "id": "6a853bd6-7d24-4d0d-a994-84a2ac09688d",
+      "name": "send_draft",
+      "run_type": "tool",
+      "start_time": "2027-01-01T12:32:04.250Z",
+      "end_time": "2027-01-01T12:32:04.770Z",
+      "inputs": {
+        "args": {
+          "draft_id": "draft-20270101090500-skt-통신요금-자동이체"
+        }
+      },
+      "outputs": {
+        "result": "{\n  \"sent\": true,\n  \"receipt_id\": \"rcpt-draft-20270101090500-skt-통신요금-자동이체\",\n  \"to\": \"SKT 통신요금 자동이체 고객센터 1:1 문의\",\n  \"subject\": \"SKT 통신요금 자동이체 납부일 변경 요청\"\n}"
+      },
+      "status": "success",
+      "extra": {
+        "tool_call_id": "call-planner-1"
+      }
+    },
+    {
+      "id": "cab35ea4-b13e-49c9-acf1-ecf9e013e9a0",
+      "name": "agent-message",
+      "run_type": "llm",
+      "start_time": "2027-01-01T12:32:05.100Z",
+      "end_time": "2027-01-01T12:32:05.400Z",
+      "inputs": {
+        "step": 6
+      },
+      "outputs": {
+        "text": "보냈습니다: SKT 통신요금 자동이체 고객센터 1:1 문의 · SKT 통신요금 자동이체 납부일 변경 요청\n영수증 rcpt-draft-20270101090500-skt-통신요금-자동이체"
+      }
+    },
+    {
+      "id": "457ea98b-40a7-4293-a543-30c317006335",
+      "name": "human-decision",
+      "run_type": "tool",
+      "start_time": "2027-01-01T12:32:05.000Z",
+      "end_time": "2027-01-01T12:32:06.000Z",
+      "inputs": {
+        "tool": "send_draft",
+        "args": {
+          "draft_id": "draft-20270101090500-skt-통신요금-자동이체"
+        }
+      },
+      "outputs": {
+        "decision": "approve",
+        "message": ""
+      },
+      "extra": {
+        "source": "hitl_interrupt_decision",
+        "signature": "bill_date_shift:skt 통신요금 자동이체"
+      }
+    }
+  ]
+}

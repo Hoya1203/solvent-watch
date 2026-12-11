@@ -1,0 +1,16 @@
+{
+  "run_id": "07-reject",
+  "event_id": "ev-07",
+  "kind": "statement",
+  "received_at": "2027-03-01T08:15:00+09:00",
+  "as_of": "2027-02-28",
+  "statement_path": "events/statement_2027-02-28.csv",
+  "note": "2월 명세서. 방학이라 급여가 줄고 쿠팡와우가 인상됐다",
+  "decisions": [
+    {
+      "tool": "cancel_subscription",
+      "decision": "reject",
+      "message": "헬스장은 계속 다닐 거야. 그건 빼줘."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "run_id": "04-resolved",
+  "event_id": "ev-04",
+  "kind": "statement",
+  "received_at": "2027-02-01T08:40:00+09:00",
+  "as_of": "2027-01-31",
+  "statement_path": "events/statement_2027-01-31.csv",
+  "note": "1월 명세서. 납부일 변경이 반영됐고 지출이 줄었다"
+}

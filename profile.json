@@ -1,0 +1,28 @@
+{
+  "name": "이주호",
+  "team": "호야1203",
+  "about": "동아대학교 컴퓨터공학·금융학 복수전공, 손정보쌈 부산화명점 아르바이트",
+  "monthly_savings_target_krw": 150000,
+  "income": {
+    "payday_window": [5, 22],
+    "reliability": 0.82,
+    "note": "아르바이트 급여는 6일·21일 전후로 두 번 들어오지만 하루이틀 밀리는 일이 잦다."
+  },
+  "preferences": {
+    "subscription_cancel": "last_resort",
+    "ranked_actions": ["bill_date_shift", "spending_cap", "plan_downgrade", "cancel"],
+    "max_actions_per_alert": 2,
+    "weekly_cap_floor_krw": 70000,
+    "note": "구독은 공부·생활에 쓰는 것이라 마지막 수단으로만 끊고, 결제일·납부일 조정을 먼저 본다."
+  },
+  "silence": {
+    "zero_date_shift_days": 3,
+    "min_price_increase_krw": 1000,
+    "min_price_increase_pct": 0.03,
+    "alert_on_savings_goal": true
+  },
+  "channel": {
+    "primary": "고객센터 1:1 문의 메시지",
+    "quiet_hours": [23, 7]
+  }
+}
