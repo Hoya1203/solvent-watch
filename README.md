@@ -44,6 +44,7 @@
 ## 빠른 시작
 
 ```bash
+unzip solvent-watch-submission.zip && cd solvent-watch
 pip install -r requirements.txt
 python -m solvent_watch demo     # 8개 장면을 빈 상태에서 다시 실행 (약 2분)
 python -m pytest -q              # 58개 테스트 (약 1분)

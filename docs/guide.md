@@ -7,7 +7,7 @@
 | 작품명 | Solvent Watch (솔벤트 워치) |
 | 팀명 | 호야1203 (개인 참가) |
 | 대회 | 2026 LangChain Personal Agent Hackathon |
-| 저장소 | `Hoya1203/solvent-watch` (고정 커밋은 README 하단) |
+| 소스 | 이 제출본의 고정 커밋 (ZIP 루트 `SOLVENT_WATCH_COMMIT.txt`) |
 | 사용자 | 이주호 — 동아대학교 컴퓨터공학·금융학 복수전공, 손정보쌈 부산화명점 아르바이트 |
 
 Solvent Watch는 통장 명세서가 도착할 때마다 60일 현금흐름을 다시 계산하고, **결론이 실제로
@@ -201,7 +201,7 @@ $ python -m pytest -q
 ### 재현
 
 ```
-git clone https://github.com/Hoya1203/solvent-watch && cd solvent-watch
+unzip solvent-watch-submission.zip && cd solvent-watch
 pip install -r requirements.txt
 python -m solvent_watch demo     # 8개 장면을 빈 상태에서 다시 실행 (약 2분)
 python -m pytest -q              # 58개 테스트
@@ -235,4 +235,4 @@ API 키 없이 돌아갑니다. 판단은 결정적 로컬 정책 모델(`solven
 
 ---
 
-문의: 팀 호야1203 · 저장소 `Hoya1203/solvent-watch`
+문의: 팀 호야1203 · 제출본 `solvent-watch-submission.zip` (고정 커밋은 `SOLVENT_WATCH_COMMIT.txt`)
