@@ -55,7 +55,7 @@ h2 + table { margin-top: 2mm; }
 </tr>
 <tr>
 <td>소스</td>
-<td>이 제출본의 고정 커밋 (ZIP 루트 <code>SOLVENT_WATCH_COMMIT.txt</code>)</td>
+<td>공개 저장소 https://github.com/Hoya1203/solvent-watch — 제출본 고정 커밋 <code>v1.0.1</code> (해시는 ZIP 루트 <code>SOLVENT_WATCH_COMMIT.txt</code>)</td>
 </tr>
 <tr>
 <td>사용자</td>
@@ -431,7 +431,8 @@ h2 + table { margin-top: 2mm; }
 <h3>핵심 실행 기록 8건</h3>
 <table><thead><tr><th>#</th><th>실행 기록</th><th>장면</th><th>판정</th><th>알림</th><th>근거 (요약)</th></tr></thead><tbody><tr><td>1</td><td>01-baseline</td><td>첫 명세서 — 기준선만 저장</td><td>기준선</td><td>0줄</td><td>비교할 이전 보고 없음 — 기준선 저장</td></tr><tr><td>2</td><td>02-alert</td><td>새 구독·인상·위험일 31일 앞당김 — 경보</td><td>경보</td><td>9줄</td><td>잔고가 0원에 닿기까지 46일 남았는데 이제 15일입니다 (31일 앞당겨짐, 기준 3일).</td></tr><tr><td>3</td><td>03-approve</td><td>사용자 승인 → 초안 실제 발송</td><td>승인 실행</td><td>2줄</td><td>send_draft 승인 → 영수증 1건</td></tr><tr><td>4</td><td>04-resolved</td><td>위험일 28일 늦춰짐 — 해결 한 줄</td><td>해결</td><td>1줄</td><td>잔고가 0원에 닿기까지 15일 → 43일로 28일 늘었습니다.</td></tr><tr><td>5</td><td>05-silence</td><td>정정본 도착, 숫자 동일 — 0줄</td><td>침묵</td><td>0줄</td><td>변화 없음 (임계 3일 미만·새 항목 없음)</td></tr><tr><td>6</td><td>06-duplicate</td><td>같은 파일 재도착 — 미개입</td><td>중복</td><td>0줄</td><td>명세서 지문이 이미 처리한 것과 같음</td></tr><tr><td>7</td><td>07-reject</td><td>해지 제안 → 거절 — 기록</td><td>경보</td><td>7줄</td><td>잔고가 0원에 닿기까지 43일 남았는데 이제 13일입니다 (30일 앞당겨짐, 기준 3일).</td></tr><tr><td>8</td><td>08-no-reproposal</td><td>새 구독 경보, 해지 재제안 없음</td><td>경보</td><td>6줄</td><td>새 정기결제로 보이는 청구가 처음 잡혔습니다: 스포티파이 프리미엄 10,900원 (2027-03-27, 이번 명세서에서 처음 관측된 정기결제 후보 (1회)).</td></tr></tbody></table>
 <h3>재현</h3>
-<pre><code>unzip solvent-watch-submission.zip &amp;&amp; cd solvent-watch
+<pre><code>git clone https://github.com/Hoya1203/solvent-watch.git &amp;&amp; cd solvent-watch
+# 또는 제출본 ZIP으로: unzip solvent-watch-submission.zip &amp;&amp; cd solvent-watch
 pip install -r requirements.txt
 python -m solvent_watch demo     # 8개 장면을 빈 상태에서 다시 실행 (약 2분)
 python -m pytest -q              # 58개 테스트
@@ -462,4 +463,4 @@ python -m pytest -q              # 58개 테스트
 <li><strong>카드 결제일·할부 모델</strong>: 지금 가장 큰 모델링 공백</li>
 </ol>
 <hr />
-<p>문의: 팀 호야1203 · 제출본 <code>solvent-watch-submission.zip</code> (고정 커밋은 <code>SOLVENT_WATCH_COMMIT.txt</code>)</p></body></html>
+<p>문의: 팀 호야1203 · 저장소 https://github.com/Hoya1203/solvent-watch (제출본 고정 커밋 <code>v1.0.1</code>, 해시는 <code>SOLVENT_WATCH_COMMIT.txt</code>)</p></body></html>

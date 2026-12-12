@@ -297,7 +297,7 @@ def scene_close() -> None:
         ("알림                   변화가 있을 때만 · 거절하면 다시 안 물음", GOOD),
         ("", INK),
         ("실행 기록 8건 · 테스트 58개 통과", DIM),
-        ("제출본: solvent-watch-submission.zip · 고정 커밋은 SOLVENT_WATCH_COMMIT.txt", ACCENT),
+        ("소스: github.com/Hoya1203/solvent-watch · 고정 커밋 v1.0.1", ACCENT),
     ])
     add(img, 9.0)
 

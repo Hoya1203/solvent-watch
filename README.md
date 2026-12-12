@@ -9,10 +9,14 @@
 
 | 자료 | 위치 |
 | --- | --- |
+| 공개 소스 저장소 | <https://github.com/Hoya1203/solvent-watch> — 제출본 고정 커밋 `v1.0.1` |
 | 10쪽 이내 설명서 | [`docs/Solvent_Watch_Guide.pdf`](docs/Solvent_Watch_Guide.pdf) · [`docs/guide.md`](docs/guide.md) |
 | 3분 이내 데모 영상 (2:23) | [`submission/demo.mp4`](submission/demo.mp4) |
 | 핵심 실행 기록 8건 | [`runs/`](runs) — 각 `trace.json` / `trace.md` / `notify.md` |
 | 구조도 | [`docs/architecture.svg`](docs/architecture.svg) |
+
+이 저장소가 제출본과 같은 내용입니다. 제출본 ZIP 루트의 `SOLVENT_WATCH_COMMIT.txt`에
+고정 커밋 해시(`v1.0.1`)가 적혀 있습니다.
 
 ---
 
@@ -44,7 +48,8 @@
 ## 빠른 시작
 
 ```bash
-unzip solvent-watch-submission.zip && cd solvent-watch
+git clone https://github.com/Hoya1203/solvent-watch.git && cd solvent-watch
+# 또는 제출본 ZIP으로: unzip solvent-watch-submission.zip && cd solvent-watch
 pip install -r requirements.txt
 python -m solvent_watch demo     # 8개 장면을 빈 상태에서 다시 실행 (약 2분)
 python -m pytest -q              # 58개 테스트 (약 1분)
