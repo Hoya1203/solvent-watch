@@ -6,3 +6,6 @@ submission/frames/
 docs/_probe*
 *.tmp
 .env
+submission/audio/
+submission/frames/
+.tts_tmp/

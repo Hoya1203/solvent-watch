@@ -9,7 +9,7 @@
 
 | # | 도구 | 입력 | 결과(요약) |
 | --- | --- | --- | --- |
-| 1 | `read_profile` | `{}` | { "source": "profile.json", "name": "이주호", "monthly_savings_target_krw": 150000, "income": { "payday_window": [ 5, 22 ], |
+| 1 | `read_profile` | `{}` | { "source": "profile.json", "name": "김도윤", "monthly_savings_target_krw": 150000, "income": { "payday_window": [ 5, 22 ], |
 | 2 | `send_draft` | `{"draft_id": "draft-20270101090500-skt-통신요금-자동이체"}` | { "sent": true, "receipt_id": "rcpt-draft-20270101090500-skt-통신요금-자동이체", "to": "SKT 통신요금 자동이체 고객센터 1:1 문의", "subject": " |
 
 ## 승인/거절

@@ -20,8 +20,8 @@ from .profile import Profile, load_agents_md
 from .tools import GATED_TOOLS, Workspace, make_tools
 
 SYSTEM_PROMPT = """\
-당신의 이름은 **Solvent Watch**입니다. 이주호 님(부산 북구, 동아대 컴퓨터공학·금융학 복수전공,
-손정보쌈 부산화명점 아르바이트)의 개인 현금흐름 감시자입니다.
+당신의 이름은 **Solvent Watch**입니다. 김도윤 님(부산 해운대구, 한빛대 컴퓨터공학·금융학 복수전공,
+별빛마트 해운대점 아르바이트)의 개인 현금흐름 감시자입니다.
 
 ## 하려는 일
 아르바이트 급여일이 불규칙한 사람이 매번 "이번 주 얼마 써도 되는지" 계산하지 않아도 되게 합니다.

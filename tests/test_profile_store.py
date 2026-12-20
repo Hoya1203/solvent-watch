@@ -9,7 +9,7 @@ from solvent_watch.store import Store
 
 
 def test_profile_loads_the_shipped_knobs(profile):
-    assert profile.name == "이주호"
+    assert profile.name == "김도윤"
     assert profile.savings_target == 150000
     assert profile.zero_date_shift_days == 3
     assert profile.cancel_policy == "last_resort"
@@ -31,7 +31,7 @@ def test_changelog_lists_what_changes_behaviour(profile):
 
 def test_agents_md_is_shipped_as_memory(repo_root):
     memory = load_agents_md(repo_root / "AGENTS.md")
-    assert "손정보쌈" in memory
+    assert "별빛마트" in memory
     assert "마지막 수단" in memory
 
 
@@ -72,5 +72,5 @@ def test_draft_lifecycle(tmp_path):
 
 def test_profile_round_trip_as_dict(profile):
     payload = json.loads(json.dumps(profile.as_dict(), ensure_ascii=False))
-    assert payload["name"] == "이주호"
+    assert payload["name"] == "김도윤"
     assert Profile(data=_merge(DEFAULTS, payload), source="t").savings_target == 150000

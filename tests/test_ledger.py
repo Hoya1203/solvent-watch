@@ -21,12 +21,12 @@ def test_monthly_bills_are_detected_with_evidence(statement_dec):
 
 def test_irregular_salary_is_still_a_stream(statement_dec):
     ledger = analyse(statement_dec, today="2026-12-31")
-    pay = _by_name(ledger, "손정보쌈 부산화명점 급여")
+    pay = _by_name(ledger, "별빛마트 해운대점 급여")
     assert pay["sign"] == "in"
     assert pay["cadence"] == "biweekly"
     assert pay["occurrences"] >= 3
     # Amounts differ month to month, and the income model keeps that variance.
-    stream = next(s for s in analyse(statement_dec, today="2026-12-31").income["streams"] if s["name"].startswith("손정보쌈"))
+    stream = next(s for s in analyse(statement_dec, today="2026-12-31").income["streams"] if s["name"].startswith("별빛마트"))
     assert 0 < stream["variability"] < 0.5
 
 
@@ -42,9 +42,9 @@ def test_price_rise_is_flagged_against_the_previous_charge(statement_dec):
 def test_a_habit_that_repeats_is_not_a_bill():
     text = (
         "거래일시,적요,출금액,입금액\n"
-        "2026-09-14,다이소 화명점,-12000,\n"
-        "2026-10-14,다이소 화명점,-12000,\n"
-        "2026-11-14,다이소 화명점,-12000,\n"
+        "2026-09-14,다이소 센텀점,-12000,\n"
+        "2026-10-14,다이소 센텀점,-12000,\n"
+        "2026-11-14,다이소 센텀점,-12000,\n"
     )
     from solvent_watch.statement import parse_text
 

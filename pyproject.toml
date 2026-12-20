@@ -1,6 +1,6 @@
 [project]
 name = "solvent-watch"
-version = "1.0.0"
+version = "1.1.0"
 description = "A personal cash-flow watcher that only speaks when something actually changed"
 requires-python = ">=3.11"
 license = { text = "MIT" }

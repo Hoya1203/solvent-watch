@@ -33,7 +33,7 @@ def test_reports_spread_not_a_single_line(statement_dec):
 def test_a_cheaper_action_improves_the_same_draws(statement_dec):
     ledger = analyse(statement_dec, today="2026-12-31")
     baseline = forecast(ledger, {})
-    gym = next(s for s in ledger.recurring if s["name"] == "부산화명 헬스클럽 자동결제")
+    gym = next(s for s in ledger.recurring if s["name"] == "센텀 헬스클럽 자동결제")
     cheaper = forecast(ledger, {}, actions={"cancelled": [gym["id"]]})
     assert cheaper["p50_end"] > baseline["p50_end"]
 

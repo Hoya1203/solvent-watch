@@ -1,0 +1,607 @@
+{
+  "about": "Solvent Watch 판정 검증 세트. 예제 8개 장면과 겹치지 않는 경계·중복·해결·개인화 경우를 자체 작성했다. 정답은 실제 계좌가 아니라 이 저장소의 판정 규칙(gate.py·planner.py)이 만든 기대값이다.",
+  "gate_defaults": {
+    "prev": {
+      "report_id": "rep-1",
+      "as_of": "2027-01-31",
+      "statement": {
+        "fingerprint": "fp-1",
+        "period": {
+          "start": "2026-09-01",
+          "end": "2027-01-31"
+        },
+        "rows": 150,
+        "skipped": 0
+      },
+      "forecast": {
+        "start": "2027-01-31",
+        "start_balance": 300000,
+        "p10_zero_date": "2027-03-15",
+        "p10_zero_in_days": 43,
+        "prob_touch_zero": 0.3,
+        "p50_end": 300000,
+        "monthly_saving_p50": 180000,
+        "safe_to_spend_7d": 100000
+      },
+      "recurring": [
+        {
+          "key": "센텀 헬스클럽 자동결제",
+          "name": "센텀 헬스클럽 자동결제",
+          "sign": "out",
+          "amount": 39000
+        }
+      ],
+      "suspected_new": [],
+      "price_hikes": [],
+      "income_streams": []
+    },
+    "new": {
+      "report_id": "rep-2",
+      "as_of": "2027-02-28",
+      "statement": {
+        "fingerprint": "fp-2",
+        "period": {
+          "start": "2026-09-01",
+          "end": "2027-02-28"
+        },
+        "rows": 190,
+        "skipped": 0
+      },
+      "forecast": {
+        "start": "2027-02-28",
+        "start_balance": 300000,
+        "p10_zero_date": "2027-03-15",
+        "p10_zero_in_days": 43,
+        "prob_touch_zero": 0.3,
+        "p50_end": 300000,
+        "monthly_saving_p50": 180000,
+        "safe_to_spend_7d": 100000
+      },
+      "recurring": [
+        {
+          "key": "센텀 헬스클럽 자동결제",
+          "name": "센텀 헬스클럽 자동결제",
+          "sign": "out",
+          "amount": 39000
+        }
+      ],
+      "suspected_new": [],
+      "price_hikes": [],
+      "income_streams": []
+    }
+  },
+  "cases": [
+    {
+      "id": "g01",
+      "kind": "gate",
+      "group": "판정",
+      "title": "이미 처리한 지문과 같은 명세서는 중복",
+      "processed": [
+        "fp-1"
+      ],
+      "new": {
+        "statement": {
+          "fingerprint": "fp-1"
+        }
+      },
+      "expect": {
+        "decision": "duplicate",
+        "codes": [
+          "duplicate_statement"
+        ]
+      }
+    },
+    {
+      "id": "g02",
+      "kind": "gate",
+      "group": "판정",
+      "title": "첫 명세서는 조용한 기준선",
+      "prev": null,
+      "new": {
+        "report_id": "rep-1",
+        "statement": {
+          "fingerprint": "fp-1"
+        }
+      },
+      "expect": {
+        "decision": "baseline",
+        "codes": [
+          "baseline"
+        ]
+      }
+    },
+    {
+      "id": "g03",
+      "kind": "gate",
+      "group": "판정",
+      "title": "첫 명세서라도 30일 안에 0원이고 확률 50% 이상이면 경보",
+      "prev": null,
+      "new": {
+        "report_id": "rep-1",
+        "statement": {
+          "fingerprint": "fp-1"
+        },
+        "forecast": {
+          "p10_zero_date": "2027-02-10",
+          "p10_zero_in_days": 10,
+          "prob_touch_zero": 0.8
+        }
+      },
+      "expect": {
+        "decision": "alert",
+        "codes": [
+          "baseline_risk"
+        ]
+      }
+    },
+    {
+      "id": "g04",
+      "kind": "gate",
+      "group": "판정",
+      "title": "위험일이 2일 앞당겨짐 (임계 3일 미만) → 침묵",
+      "new": {
+        "forecast": {
+          "p10_zero_date": "2027-03-13",
+          "p10_zero_in_days": 41
+        }
+      },
+      "expect": {
+        "decision": "silence",
+        "codes": []
+      }
+    },
+    {
+      "id": "g05",
+      "kind": "gate",
+      "group": "판정",
+      "title": "위험일이 3일 앞당겨짐 (임계 경계) → 경보",
+      "new": {
+        "forecast": {
+          "p10_zero_date": "2027-03-12",
+          "p10_zero_in_days": 40
+        }
+      },
+      "expect": {
+        "decision": "alert",
+        "codes": [
+          "zero_date_shift"
+        ]
+      }
+    },
+    {
+      "id": "g06",
+      "kind": "gate",
+      "group": "판정",
+      "title": "위험일이 10일 늦춰짐 → 해결 한 줄",
+      "new": {
+        "forecast": {
+          "p10_zero_date": "2027-03-25",
+          "p10_zero_in_days": 53
+        }
+      },
+      "expect": {
+        "decision": "resolved",
+        "codes": [
+          "zero_date_later"
+        ]
+      }
+    },
+    {
+      "id": "g07",
+      "kind": "gate",
+      "group": "판정",
+      "title": "새 정기결제 후보 첫 관측 → 경보",
+      "new": {
+        "suspected_new": [
+          {
+            "key": "유튜브 프리미엄",
+            "name": "유튜브 프리미엄",
+            "amount": 14900,
+            "date": "2026-12-03",
+            "evidence": "1회"
+          }
+        ]
+      },
+      "expect": {
+        "decision": "alert",
+        "codes": [
+          "new_recurring"
+        ]
+      }
+    },
+    {
+      "id": "g08",
+      "kind": "gate",
+      "group": "판정",
+      "title": "이전에 잡힌 새 정기결제가 그대로 보임 → 침묵",
+      "prev": {
+        "suspected_new": [
+          {
+            "key": "유튜브 프리미엄",
+            "name": "유튜브 프리미엄",
+            "amount": 14900,
+            "date": "2026-12-03",
+            "evidence": "1회"
+          }
+        ]
+      },
+      "new": {
+        "suspected_new": [
+          {
+            "key": "유튜브 프리미엄",
+            "name": "유튜브 프리미엄",
+            "amount": 14900,
+            "date": "2026-12-03",
+            "evidence": "2회"
+          }
+        ]
+      },
+      "expect": {
+        "decision": "silence",
+        "codes": []
+      }
+    },
+    {
+      "id": "g09",
+      "kind": "gate",
+      "group": "판정",
+      "title": "요금 500원 인상 (금액 임계 1,000원 미만) → 침묵",
+      "new": {
+        "price_hikes": [
+          {
+            "key": "넷플릭스",
+            "name": "넷플릭스",
+            "prev_amount": 10000,
+            "amount": 10500,
+            "delta": 500,
+            "pct": 0.05
+          }
+        ]
+      },
+      "expect": {
+        "decision": "silence",
+        "codes": []
+      }
+    },
+    {
+      "id": "g10",
+      "kind": "gate",
+      "group": "판정",
+      "title": "요금 3,500원·25.9% 인상 → 경보",
+      "new": {
+        "price_hikes": [
+          {
+            "key": "넷플릭스",
+            "name": "넷플릭스",
+            "prev_amount": 13500,
+            "amount": 17000,
+            "delta": 3500,
+            "pct": 0.259
+          }
+        ]
+      },
+      "expect": {
+        "decision": "alert",
+        "codes": [
+          "price_hike"
+        ]
+      }
+    },
+    {
+      "id": "g11",
+      "kind": "gate",
+      "group": "판정",
+      "title": "월 저축 목표 새로 미달 → 경보",
+      "new": {
+        "forecast": {
+          "monthly_saving_p50": -80000
+        }
+      },
+      "expect": {
+        "decision": "alert",
+        "codes": [
+          "savings_goal"
+        ]
+      }
+    },
+    {
+      "id": "g12",
+      "kind": "gate",
+      "group": "판정",
+      "title": "저축 목표 0원 프로필에서는 저축 미달이 침묵",
+      "profile": {
+        "monthly_savings_target_krw": 0,
+        "silence": {
+          "alert_on_savings_goal": false
+        }
+      },
+      "new": {
+        "forecast": {
+          "monthly_saving_p50": -80000
+        }
+      },
+      "expect": {
+        "decision": "silence",
+        "codes": []
+      }
+    },
+    {
+      "id": "g13",
+      "kind": "gate",
+      "group": "판정",
+      "title": "새 정기결제와 요금 인상이 함께 오면 근거 두 개",
+      "new": {
+        "suspected_new": [
+          {
+            "key": "유튜브 프리미엄",
+            "name": "유튜브 프리미엄",
+            "amount": 14900,
+            "date": "2026-12-03",
+            "evidence": "1회"
+          }
+        ],
+        "price_hikes": [
+          {
+            "key": "넷플릭스",
+            "name": "넷플릭스",
+            "prev_amount": 13500,
+            "amount": 17000,
+            "delta": 3500,
+            "pct": 0.259
+          }
+        ]
+      },
+      "expect": {
+        "decision": "alert",
+        "codes": [
+          "new_recurring",
+          "price_hike"
+        ]
+      }
+    },
+    {
+      "id": "g14",
+      "kind": "gate",
+      "group": "판정",
+      "title": "거절한 해지 제안은 억제 목록에 남음",
+      "rejected": [
+        "cancel:센텀 헬스클럽 자동결제"
+      ],
+      "new": {
+        "forecast": {
+          "p10_zero_date": "2027-02-10",
+          "p10_zero_in_days": 10,
+          "prob_touch_zero": 0.9
+        }
+      },
+      "expect": {
+        "decision": "alert",
+        "codes": [
+          "zero_date_shift"
+        ],
+        "suppressed": [
+          "cancel:센텀 헬스클럽 자동결제"
+        ]
+      }
+    },
+    {
+      "id": "g15",
+      "kind": "gate",
+      "group": "판정",
+      "title": "지문은 달라도 숫자가 같으면 침묵",
+      "expect": {
+        "decision": "silence",
+        "codes": []
+      }
+    },
+    {
+      "id": "g16",
+      "kind": "gate",
+      "group": "판정",
+      "title": "60일 안에 0원에 닿는 날이 새로 생김 → 경보",
+      "prev": {
+        "forecast": {
+          "p10_zero_date": null,
+          "p10_zero_in_days": null,
+          "prob_touch_zero": 0.0
+        }
+      },
+      "new": {
+        "forecast": {
+          "p10_zero_date": "2027-03-20",
+          "p10_zero_in_days": 20,
+          "prob_touch_zero": 0.55
+        }
+      },
+      "expect": {
+        "decision": "alert",
+        "codes": [
+          "zero_date_new"
+        ]
+      }
+    },
+    {
+      "id": "g17",
+      "kind": "gate",
+      "group": "판정",
+      "title": "침묵 기준을 10일로 둔 프로필에서는 5일 앞당김도 침묵",
+      "profile": {
+        "silence": {
+          "zero_date_shift_days": 10
+        }
+      },
+      "new": {
+        "forecast": {
+          "p10_zero_date": "2027-03-10",
+          "p10_zero_in_days": 38
+        }
+      },
+      "expect": {
+        "decision": "silence",
+        "codes": []
+      }
+    },
+    {
+      "id": "p01",
+      "kind": "planner",
+      "group": "개인화",
+      "title": "기본 프로필: 12월 명세서의 첫 제안은 납부일 변경",
+      "statement": "dec",
+      "profile": {},
+      "expect": {
+        "first_kind": "bill_date_shift"
+      }
+    },
+    {
+      "id": "p02",
+      "kind": "planner",
+      "group": "개인화",
+      "title": "구독 해지 허용 프로필: 같은 명세서에서 첫 제안이 해지로 바뀜",
+      "statement": "dec",
+      "profile": {
+        "preferences": {
+          "subscription_cancel": "allowed",
+          "ranked_actions": [
+            "cancel",
+            "bill_date_shift"
+          ]
+        }
+      },
+      "expect": {
+        "first_kind": "cancel"
+      }
+    },
+    {
+      "id": "p03",
+      "kind": "planner",
+      "group": "개인화",
+      "title": "주당 하한 50만 원 프로필: 지출 상한 후보가 사라짐",
+      "statement": "dec",
+      "profile": {
+        "preferences": {
+          "weekly_cap_floor_krw": 500000,
+          "ranked_actions": [
+            "spending_cap"
+          ]
+        }
+      },
+      "expect": {
+        "absent_kind": "spending_cap",
+        "absent_scope": "candidates"
+      }
+    },
+    {
+      "id": "p04",
+      "kind": "planner",
+      "group": "개인화",
+      "title": "2월 명세서 기본 프로필: 위험이 임박해 해지를 한 번 여쭘",
+      "statement": "feb",
+      "profile": {},
+      "expect": {
+        "first_kind": "cancel"
+      }
+    },
+    {
+      "id": "p05",
+      "kind": "planner",
+      "group": "개인화",
+      "title": "거절한 해지 제안은 2월 명세서에서도 다시 나오지 않음",
+      "statement": "feb",
+      "profile": {},
+      "reject_first": true,
+      "expect": {
+        "absent_kind": "cancel",
+        "suppressed": true,
+        "absent_scope": "chosen"
+      }
+    },
+    {
+      "id": "d01",
+      "kind": "demo",
+      "group": "예제 8장면",
+      "run_id": "01-baseline",
+      "title": "첫 명세서 — 기준선 저장",
+      "expect": {
+        "decision": "baseline",
+        "notify_lines": 0
+      }
+    },
+    {
+      "id": "d02",
+      "kind": "demo",
+      "group": "예제 8장면",
+      "run_id": "02-alert",
+      "title": "새 구독·인상·위험일 31일 앞당김 — 경보",
+      "expect": {
+        "decision": "alert",
+        "notify_lines": 9
+      }
+    },
+    {
+      "id": "d03",
+      "kind": "demo",
+      "group": "예제 8장면",
+      "run_id": "03-approve",
+      "title": "사용자 승인 → 초안 발송",
+      "expect": {
+        "decision": "approved",
+        "notify_lines": 2
+      }
+    },
+    {
+      "id": "d04",
+      "kind": "demo",
+      "group": "예제 8장면",
+      "run_id": "04-resolved",
+      "title": "위험일 28일 늦춰짐 — 해결 한 줄",
+      "expect": {
+        "decision": "resolved",
+        "notify_lines": 1
+      }
+    },
+    {
+      "id": "d05",
+      "kind": "demo",
+      "group": "예제 8장면",
+      "run_id": "05-silence",
+      "title": "정정본 도착, 숫자 동일 — 0줄",
+      "expect": {
+        "decision": "silence",
+        "notify_lines": 0
+      }
+    },
+    {
+      "id": "d06",
+      "kind": "demo",
+      "group": "예제 8장면",
+      "run_id": "06-duplicate",
+      "title": "같은 파일 재도착 — 미개입",
+      "expect": {
+        "decision": "duplicate",
+        "notify_lines": 0
+      }
+    },
+    {
+      "id": "d07",
+      "kind": "demo",
+      "group": "예제 8장면",
+      "run_id": "07-reject",
+      "title": "해지 제안 → 사용자 거절 기록",
+      "expect": {
+        "decision": "alert",
+        "notify_lines": 7
+      }
+    },
+    {
+      "id": "d08",
+      "kind": "demo",
+      "group": "예제 8장면",
+      "run_id": "08-no-reproposal",
+      "title": "새 구독 경보, 거절한 해지는 재제안 없음",
+      "expect": {
+        "decision": "alert",
+        "notify_lines": 6
+      }
+    }
+  ]
+}

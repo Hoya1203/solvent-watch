@@ -1,5 +1,5 @@
 {
-  "id": "da444f09-816b-4fa4-a778-a6447609e0d8",
+  "id": "5072db7b-4f5d-4e43-bb90-1ac92f79615f",
   "run_id": "08-no-reproposal",
   "name": "solvent-watch/08-no-reproposal",
   "run_type": "chain",
@@ -18,13 +18,13 @@
   "outputs": {
     "decision": "alert",
     "notify_lines": 6,
-    "notify": "[Solvent Watch] 새 정기결제로 보이는 청구가 처음 잡혔습니다: 스포티파이 프리미엄 10,900원 (2027-03-27, 이번 명세서에서 처음 관측된 정기결제 후보 (1회)).\n\n이번 주 지출 상한 90,718원 · 60일 뒤 중간값 잔고 93,772원\n\n준비한 다음 단계\n· 부산화명 헬스클럽 자동결제 요금제를 절반 금액으로 낮춥니다. — 기능이 줄어듭니다\n· 변동 지출을 30% 줄여 주당 34,000원 덜 쓰기. — 오늘부터 바로 가능, 밖에서 사먹는 횟수를 줄이는 쪽\n\n지난번 거절하신 해지 제안(부산화명 헬스클럽 자동결제)은 이번에도 다시 올리지 않았습니다.",
+    "notify": "[Solvent Watch] 새 정기결제로 보이는 청구가 처음 잡혔습니다: 스포티파이 프리미엄 10,900원 (2027-03-27, 이번 명세서에서 처음 관측된 정기결제 후보 (1회)).\n\n이번 주 지출 상한 90,718원 · 60일 뒤 중간값 잔고 93,772원\n\n준비한 다음 단계\n· 센텀 헬스클럽 자동결제 요금제를 절반 금액으로 낮춥니다. — 기능이 줄어듭니다\n· 변동 지출을 30% 줄여 주당 34,000원 덜 쓰기. — 오늘부터 바로 가능, 밖에서 사먹는 횟수를 줄이는 쪽\n\n지난번 거절하신 해지 제안(센텀 헬스클럽 자동결제)은 이번에도 다시 올리지 않았습니다.",
     "reasons": [
       "새 정기결제로 보이는 청구가 처음 잡혔습니다: 스포티파이 프리미엄 10,900원 (2027-03-27, 이번 명세서에서 처음 관측된 정기결제 후보 (1회))."
     ],
     "resolved": [],
     "suppressed": [
-      "지난번 거절하신 해지 제안(부산화명 헬스클럽 자동결제)은 이번에도 다시 올리지 않았습니다."
+      "지난번 거절하신 해지 제안(센텀 헬스클럽 자동결제)은 이번에도 다시 올리지 않았습니다."
     ]
   },
   "extra": {
@@ -40,12 +40,12 @@
         "path": "state/cards/card-20270401083000.md"
       }
     ],
-    "statement_fingerprint": "d89fbf4115c12fcc",
+    "statement_fingerprint": "fef58e66ee55ebef",
     "model": "local-policy"
   },
   "child_runs": [
     {
-      "id": "c41b4836-cff0-4d4d-973f-04e856468c12",
+      "id": "c18a6ca5-5cf6-401b-be09-c0174852da2d",
       "name": "policy-decision",
       "run_type": "llm",
       "start_time": "2027-03-31T23:30:01.700Z",
@@ -68,7 +68,7 @@
       }
     },
     {
-      "id": "2702abc7-8e16-437d-a169-c9439965a718",
+      "id": "2cac5c84-10a7-42df-9a54-df780bea58a4",
       "name": "read_profile",
       "run_type": "tool",
       "start_time": "2027-03-31T23:30:02.550Z",
@@ -77,7 +77,7 @@
         "args": {}
       },
       "outputs": {
-        "result": "{\n  \"source\": \"profile.json\",\n  \"name\": \"이주호\",\n  \"monthly_savings_target_krw\": 150000,\n  \"income\": {\n    \"payday_window\": [\n      5,\n      22\n    ],\n    \"reliability\": 0.82,\n    \"note\": \"아르바이트 급여는 6일·21일 전후로 두 번 들어오지만 하루이틀 밀리는 일이 잦다.\"\n  },\n  \"preferences\": {\n    \"subscription_cancel\": \"last_resort\",\n    \"ranked_actions\": [\n      \"bill_date_shift\",\n      \"spending_cap\",\n      \"plan_downgrade\",\n      \"cancel\"\n    ],\n    \"max_actions_per_alert\": 2,\n    \"weekly_cap_floor_krw\": 70000,\n    \"note\": \"구독은 공부·생활에 쓰는 것이라 마지막 수단으로만 끊고, 결제일·납부일 조정을 먼저 본다.\"\n  },\n  \"silence\": {\n    \"zero_date_shift_days\": 3,\n    \"min_price_increase_krw\": 1000,\n    \"min_price_increase_pct\": 0.03,\n    \"alert_on_savings_goal\": true\n  },\n  \"channel\": {\n    \"email\": \"\",\n    \"quiet_hours\": [\n      23,\n      7\n    ],\n    \"primary\": \"고객센터 1:1 문의 메시지\"\n  },\n  \"team\": \"호야1203\",\n  \"about\": \"동아대학교 컴퓨터공학·금융학 복수전공, 손정보쌈 부산화명점 아르바이트\"\n}"
+        "result": "{\n  \"source\": \"profile.json\",\n  \"name\": \"김도윤\",\n  \"monthly_savings_target_krw\": 150000,\n  \"income\": {\n    \"payday_window\": [\n      5,\n      22\n    ],\n    \"reliability\": 0.82,\n    \"note\": \"아르바이트 급여는 6일·21일 전후로 두 번 들어오지만 하루이틀 밀리는 일이 잦다.\"\n  },\n  \"preferences\": {\n    \"subscription_cancel\": \"last_resort\",\n    \"ranked_actions\": [\n      \"bill_date_shift\",\n      \"spending_cap\",\n      \"plan_downgrade\",\n      \"cancel\"\n    ],\n    \"max_actions_per_alert\": 2,\n    \"weekly_cap_floor_krw\": 70000,\n    \"note\": \"구독은 공부·생활에 쓰는 것이라 마지막 수단으로만 끊고, 결제일·납부일 조정을 먼저 본다.\"\n  },\n  \"silence\": {\n    \"zero_date_shift_days\": 3,\n    \"min_price_increase_krw\": 1000,\n    \"min_price_increase_pct\": 0.03,\n    \"alert_on_savings_goal\": true\n  },\n  \"channel\": {\n    \"email\": \"\",\n    \"quiet_hours\": [\n      23,\n      7\n    ],\n    \"primary\": \"고객센터 1:1 문의 메시지\"\n  },\n  \"team\": \"호야1203\",\n  \"about\": \"한빛대학교 컴퓨터공학·금융학 복수전공, 별빛마트 해운대점 아르바이트\"\n}"
       },
       "status": "success",
       "extra": {
@@ -85,7 +85,7 @@
       }
     },
     {
-      "id": "45d2b32b-6b84-45b8-a2be-3fccd0f0ea7e",
+      "id": "b1420c23-6c81-4935-bfb4-abe1216454fc",
       "name": "policy-decision",
       "run_type": "llm",
       "start_time": "2027-03-31T23:30:03.400Z",
@@ -110,7 +110,7 @@
       }
     },
     {
-      "id": "5d21a317-e428-44f5-912e-ad215edf14f0",
+      "id": "4ed3b2ce-2f3f-45d4-809b-ea8eb2424d63",
       "name": "read_statement",
       "run_type": "tool",
       "start_time": "2027-03-31T23:30:04.250Z",
@@ -121,7 +121,7 @@
         }
       },
       "outputs": {
-        "result": "{\n  \"path\": \"events/statement_2027-03-31.csv\",\n  \"fingerprint\": \"d89fbf4115c12fcc\",\n  \"period\": {\n    \"start\": \"2026-09-01\",\n    \"end\": \"2027-03-30\"\n  },\n  \"rows\": 228,\n  \"skipped_rows\": [],\n  \"opening_balance\": 264000,\n  \"closing_balance\": 254250,\n  \"first_rows\": [\n    \"2026-09-01 | GS25 부산화명점 | -11,200 | food\",\n    \"2026-09-02 | 올리브영 화명점 | -20,500 | shopping\",\n    \"2026-09-03 | 배달의민족 | -18,800 | food\",\n    \"2026-09-05 | 배달의민족 | -15,100 | food\",\n    \"2026-09-05 | 부산화명 헬스클럽 자동결제 | -39,000 | health\",\n    \"2026-09-06 | CU 화명중앙점 | -23,700 | food\",\n    \"2026-09-06 | 손정보쌈 부산화명점 급여 | +205,000 | income\",\n    \"2026-09-08 | 김밥천국 화명점 | -22,700 | food\"\n  ],\n  \"last_rows\": [\n    \"2027-03-26 | 쿠팡이츠 | -23,400 | food\",\n    \"2027-03-27 | 스포티파이 프리미엄 | -10,900 | subscription\",\n    \"2027-03-28 | 배달의민족 | -22,700 | food\",\n    \"2027-03-29 | GS25 부산화명점 | -12,400 | food\",\n    \"2027-03-30 | 이디야커피 화명점 | -18,800 | food\"\n  ]\n}"
+        "result": "{\n  \"path\": \"events/statement_2027-03-31.csv\",\n  \"fingerprint\": \"fef58e66ee55ebef\",\n  \"period\": {\n    \"start\": \"2026-09-01\",\n    \"end\": \"2027-03-30\"\n  },\n  \"rows\": 228,\n  \"skipped_rows\": [],\n  \"opening_balance\": 264000,\n  \"closing_balance\": 254250,\n  \"first_rows\": [\n    \"2026-09-01 | GS25 센텀점 | -11,200 | food\",\n    \"2026-09-02 | 올리브영 센텀점 | -20,500 | shopping\",\n    \"2026-09-03 | 배달의민족 | -18,800 | food\",\n    \"2026-09-05 | 배달의민족 | -15,100 | food\",\n    \"2026-09-05 | 센텀 헬스클럽 자동결제 | -39,000 | health\",\n    \"2026-09-06 | CU 센텀중앙점 | -23,700 | food\",\n    \"2026-09-06 | 별빛마트 해운대점 급여 | +205,000 | income\",\n    \"2026-09-08 | 김밥천국 센텀점 | -22,700 | food\"\n  ],\n  \"last_rows\": [\n    \"2027-03-26 | 쿠팡이츠 | -23,400 | food\",\n    \"2027-03-27 | 스포티파이 프리미엄 | -10,900 | subscription\",\n    \"2027-03-28 | 배달의민족 | -22,700 | food\",\n    \"2027-03-29 | GS25 센텀점 | -12,400 | food\",\n    \"2027-03-30 | 이디야커피 센텀점 | -18,800 | food\"\n  ]\n}"
       },
       "status": "success",
       "extra": {
@@ -129,7 +129,7 @@
       }
     },
     {
-      "id": "5df74c4f-6830-4689-9c76-f687f740a4ea",
+      "id": "899c2133-3882-43b9-81e9-626e34ed6727",
       "name": "policy-decision",
       "run_type": "llm",
       "start_time": "2027-03-31T23:30:05.100Z",
@@ -152,7 +152,7 @@
       }
     },
     {
-      "id": "87f8e1d0-6f0b-4f8a-a585-5c6acd6364ab",
+      "id": "6d9f3cc2-954d-40f3-b499-7a6c056e126c",
       "name": "read_last_report",
       "run_type": "tool",
       "start_time": "2027-03-31T23:30:05.950Z",
@@ -161,7 +161,7 @@
         "args": {}
       },
       "outputs": {
-        "result": "{\n  \"last_notified_report\": {\n    \"report_id\": \"rep-20270228-539df7\",\n    \"as_of\": \"2027-02-28\",\n    \"forecast\": {\n      \"p10_zero_date\": \"2027-03-13\",\n      \"p50_end\": 83720,\n      \"prob_touch_zero\": 0.792\n    },\n    \"recurring\": [\n      {\n        \"name\": \"부산화명 헬스클럽 자동결제\",\n        \"amount\": 39000.0,\n        \"next_due_date\": \"2027-03-05\"\n      },\n      {\n        \"name\": \"SKT 통신요금 자동이체\",\n        \"amount\": 33000.0,\n        \"next_due_date\": \"2027-03-22\"\n      },\n      {\n        \"name\": \"넷플릭스\",\n        \"amount\": 15250.0,\n        \"next_due_date\": \"2027-03-08\"\n      },\n      {\n        \"name\": \"유튜브 프리미엄\",\n        \"amount\": 14900.0,\n        \"next_due_date\": \"2027-03-03\"\n      },\n      {\n        \"name\": \"쿠팡와우 멤버십\",\n        \"amount\": 7890.0,\n        \"next_due_date\": \"2027-03-20\"\n      }\n    ],\n    \"suspected_new\": [],\n    \"price_hikes\": [\n      {\n        \"key\": \"쿠팡와우 멤버십\",\n        \"name\": \"쿠팡와우 멤버십\",\n        \"prev_amount\": 7890,\n        \"amount\": 9900,\n        \"delta\": 2010,\n        \"pct\": 0.255\n      }\n    ]\n  }\n}"
+        "result": "{\n  \"last_notified_report\": {\n    \"report_id\": \"rep-20270228-8102f4\",\n    \"as_of\": \"2027-02-28\",\n    \"forecast\": {\n      \"p10_zero_date\": \"2027-03-13\",\n      \"p50_end\": 83720,\n      \"prob_touch_zero\": 0.792\n    },\n    \"recurring\": [\n      {\n        \"name\": \"센텀 헬스클럽 자동결제\",\n        \"amount\": 39000.0,\n        \"next_due_date\": \"2027-03-05\"\n      },\n      {\n        \"name\": \"SKT 통신요금 자동이체\",\n        \"amount\": 33000.0,\n        \"next_due_date\": \"2027-03-22\"\n      },\n      {\n        \"name\": \"넷플릭스\",\n        \"amount\": 15250.0,\n        \"next_due_date\": \"2027-03-08\"\n      },\n      {\n        \"name\": \"유튜브 프리미엄\",\n        \"amount\": 14900.0,\n        \"next_due_date\": \"2027-03-03\"\n      },\n      {\n        \"name\": \"쿠팡와우 멤버십\",\n        \"amount\": 7890.0,\n        \"next_due_date\": \"2027-03-20\"\n      }\n    ],\n    \"suspected_new\": [],\n    \"price_hikes\": [\n      {\n        \"key\": \"쿠팡와우 멤버십\",\n        \"name\": \"쿠팡와우 멤버십\",\n        \"prev_amount\": 7890,\n        \"amount\": 9900,\n        \"delta\": 2010,\n        \"pct\": 0.255\n      }\n    ]\n  }\n}"
       },
       "status": "success",
       "extra": {
@@ -169,7 +169,7 @@
       }
     },
     {
-      "id": "75ad0042-d269-4266-9b02-c7fbdd3792a2",
+      "id": "54ef8d60-5947-412a-8a14-e82d1e021f8c",
       "name": "policy-decision",
       "run_type": "llm",
       "start_time": "2027-03-31T23:30:06.800Z",
@@ -194,7 +194,7 @@
       }
     },
     {
-      "id": "9f44347b-4b61-4661-8b07-a0cf02a5d12c",
+      "id": "15f03fb6-fc24-4805-b60a-d944f8d27a36",
       "name": "list_recurring",
       "run_type": "tool",
       "start_time": "2027-03-31T23:30:07.650Z",
@@ -205,7 +205,7 @@
         }
       },
       "outputs": {
-        "result": "{\n  \"recurring\": [\n    {\n      \"name\": \"손정보쌈 부산화명점 급여\",\n      \"sign\": \"in\",\n      \"amount\": 203000.0,\n      \"latest_amount\": 204000,\n      \"cadence\": \"biweekly\",\n      \"next_due_date\": \"2027-04-04\",\n      \"occurrences\": 14,\n      \"confidence\": 0.92,\n      \"evidence\": {\n        \"intervals\": [\n          15,\n          15,\n          15,\n          16,\n          15,\n          15,\n          15,\n          16,\n          15,\n          16,\n          15,\n          13,\n          15\n        ],\n        \"regularity\": 1.0,\n        \"spread\": 0.057\n      },\n      \"flags\": {\n        \"price_hike\": false,\n        \"price_hike_amount\": 0,\n        \"trial\": false,\n        \"varies\": false,\n        \"duplicate_of\": null,\n        \"job\": null\n      }\n    },\n    {\n      \"name\": \"이체입금 부모님 용돈\",\n      \"sign\": \"in\",\n      \"amount\": 100000.0,\n      \"latest_amount\": 132000,\n      \"cadence\": \"monthly\",\n      \"next_due_date\": \"2027-04-26\",\n      \"occurrences\": 7,\n      \"confidence\": 0.99,\n      \"evidence\": {\n        \"intervals\": [\n          32,\n          30,\n          31,\n          30,\n          31,\n          28\n        ],\n        \"regularity\": 1.0,\n        \"spread\": 0.0\n      },\n      \"flags\": {\n        \"price_hike\": false,\n        \"price_hike_amount\": 0,\n        \"trial\": false,\n        \"varies\": false,\n        \"duplicate_of\": null,\n        \"job\": null\n      }\n    },\n    {\n      \"name\": \"부산화명 헬스클럽 자동결제\",\n      \"sign\": \"out\",\n      \"amount\": 39000.0,\n      \"latest_amount\": 39000,\n      \"cadence\": \"monthly\",\n      \"next_due_date\": \"2027-04-05\",\n      \"occurrences\": 7,\n      \"confidence\": 0.99,\n      \"evidence\": {\n        \"intervals\": [\n          30,\n          31,\n          30,\n          31,\n          31,\n          28\n        ],\n        \"regularity\": 1.0,\n        \"spread\": 0.0\n      },\n      \"flags\": {\n        \"price_hike\": false,\n        \"price_hike_amount\": 0,\n        \"trial\": false,\n        \"varies\": false,\n        \"duplicate_of\": null,\n        \"job\": null\n      }\n    },\n    {\n      \"name\": \"SKT 통신요금 자동이… (+2619자)"
+        "result": "{\n  \"recurring\": [\n    {\n      \"name\": \"별빛마트 해운대점 급여\",\n      \"sign\": \"in\",\n      \"amount\": 203000.0,\n      \"latest_amount\": 204000,\n      \"cadence\": \"biweekly\",\n      \"next_due_date\": \"2027-04-04\",\n      \"occurrences\": 14,\n      \"confidence\": 0.92,\n      \"evidence\": {\n        \"intervals\": [\n          15,\n          15,\n          15,\n          16,\n          15,\n          15,\n          15,\n          16,\n          15,\n          16,\n          15,\n          13,\n          15\n        ],\n        \"regularity\": 1.0,\n        \"spread\": 0.057\n      },\n      \"flags\": {\n        \"price_hike\": false,\n        \"price_hike_amount\": 0,\n        \"trial\": false,\n        \"varies\": false,\n        \"duplicate_of\": null,\n        \"job\": null\n      }\n    },\n    {\n      \"name\": \"이체입금 부모님 용돈\",\n      \"sign\": \"in\",\n      \"amount\": 100000.0,\n      \"latest_amount\": 132000,\n      \"cadence\": \"monthly\",\n      \"next_due_date\": \"2027-04-26\",\n      \"occurrences\": 7,\n      \"confidence\": 0.99,\n      \"evidence\": {\n        \"intervals\": [\n          32,\n          30,\n          31,\n          30,\n          31,\n          28\n        ],\n        \"regularity\": 1.0,\n        \"spread\": 0.0\n      },\n      \"flags\": {\n        \"price_hike\": false,\n        \"price_hike_amount\": 0,\n        \"trial\": false,\n        \"varies\": false,\n        \"duplicate_of\": null,\n        \"job\": null\n      }\n    },\n    {\n      \"name\": \"센텀 헬스클럽 자동결제\",\n      \"sign\": \"out\",\n      \"amount\": 39000.0,\n      \"latest_amount\": 39000,\n      \"cadence\": \"monthly\",\n      \"next_due_date\": \"2027-04-05\",\n      \"occurrences\": 7,\n      \"confidence\": 0.99,\n      \"evidence\": {\n        \"intervals\": [\n          30,\n          31,\n          30,\n          31,\n          31,\n          28\n        ],\n        \"regularity\": 1.0,\n        \"spread\": 0.0\n      },\n      \"flags\": {\n        \"price_hike\": false,\n        \"price_hike_amount\": 0,\n        \"trial\": false,\n        \"varies\": false,\n        \"duplicate_of\": null,\n        \"job\": null\n      }\n    },\n    {\n      \"name\": \"SKT 통신요금 자동이체\",… (+2616자)"
       },
       "status": "success",
       "extra": {
@@ -213,7 +213,7 @@
       }
     },
     {
-      "id": "d7b1d50f-b555-4fc7-9afd-25138be5323d",
+      "id": "583a712f-9180-4a6c-9cd0-f934d8b8c9d1",
       "name": "policy-decision",
       "run_type": "llm",
       "start_time": "2027-03-31T23:30:08.500Z",
@@ -238,7 +238,7 @@
       }
     },
     {
-      "id": "7559929c-6706-4a18-944b-21b6bcfc7610",
+      "id": "8db89637-ca33-46e9-a657-c9e472136759",
       "name": "simulate_60d",
       "run_type": "tool",
       "start_time": "2027-03-31T23:30:09.350Z",
@@ -249,7 +249,7 @@
         }
       },
       "outputs": {
-        "result": "{\n  \"start\": \"2027-03-31\",\n  \"horizon_days\": 60,\n  \"paths\": 1200,\n  \"start_balance\": 254250,\n  \"p10_zero_date\": \"2027-04-13\",\n  \"prob_touch_zero\": 0.704,\n  \"p10_trough\": -295630,\n  \"p50_end\": 93772,\n  \"monthly_saving_p50\": -81416,\n  \"p10_end\": -291939,\n  \"safe_to_spend_7d\": 90718,\n  \"monthly_savings_target\": 150000,\n  \"next_income\": [\n    {\n      \"name\": \"손정보쌈 부산화명점 급여\",\n      \"amount\": 203000.0,\n      \"due\": \"2027-04-04\"\n    },\n    {\n      \"name\": \"이체입금 부모님 용돈\",\n      \"amount\": 100000.0,\n      \"due\": \"2027-04-26\"\n    }\n  ],\n  \"curve_note\": \"p10은 1,200경로 중 하위 10% 경로의 잔고입니다.\"\n}"
+        "result": "{\n  \"start\": \"2027-03-31\",\n  \"horizon_days\": 60,\n  \"paths\": 1200,\n  \"start_balance\": 254250,\n  \"p10_zero_date\": \"2027-04-13\",\n  \"prob_touch_zero\": 0.704,\n  \"p10_trough\": -295630,\n  \"p50_end\": 93772,\n  \"monthly_saving_p50\": -81416,\n  \"p10_end\": -291939,\n  \"safe_to_spend_7d\": 90718,\n  \"monthly_savings_target\": 150000,\n  \"next_income\": [\n    {\n      \"name\": \"별빛마트 해운대점 급여\",\n      \"amount\": 203000.0,\n      \"due\": \"2027-04-04\"\n    },\n    {\n      \"name\": \"이체입금 부모님 용돈\",\n      \"amount\": 100000.0,\n      \"due\": \"2027-04-26\"\n    }\n  ],\n  \"curve_note\": \"p10은 1,200경로 중 하위 10% 경로의 잔고입니다.\"\n}"
       },
       "status": "success",
       "extra": {
@@ -257,7 +257,7 @@
       }
     },
     {
-      "id": "3160b826-dc15-46c7-a314-04ad402678b7",
+      "id": "e8950ca6-f6af-4acc-96c6-8cd53d0e6211",
       "name": "policy-decision",
       "run_type": "llm",
       "start_time": "2027-03-31T23:30:10.200Z",
@@ -282,7 +282,7 @@
       }
     },
     {
-      "id": "6cc0f41b-9832-4c35-a900-99d8f8876b70",
+      "id": "e9484d09-936a-4880-8cbd-c620a33fd0cc",
       "name": "compare_with_last_report",
       "run_type": "tool",
       "start_time": "2027-03-31T23:30:11.050Z",
@@ -293,7 +293,7 @@
         }
       },
       "outputs": {
-        "result": "{\n  \"report_id\": \"rep-20270330-d89fbf\",\n  \"decision\": \"alert\",\n  \"lines\": [\n    \"새 정기결제로 보이는 청구가 처음 잡혔습니다: 스포티파이 프리미엄 10,900원 (2027-03-27, 이번 명세서에서 처음 관측된 정기결제 후보 (1회)).\"\n  ],\n  \"reasons\": [\n    {\n      \"code\": \"new_recurring\",\n      \"text\": \"새 정기결제로 보이는 청구가 처음 잡혔습니다: 스포티파이 프리미엄 10,900원 (2027-03-27, 이번 명세서에서 처음 관측된 정기결제 후보 (1회)).\",\n      \"detail\": {\n        \"key\": \"스포티파이 프리미엄\",\n        \"name\": \"스포티파이 프리미엄\",\n        \"amount\": 10900,\n        \"date\": \"2027-03-27\",\n        \"category\": \"subscription\",\n        \"occurrences\": 1,\n        \"evidence\": \"이번 명세서에서 처음 관측된 정기결제 후보 (1회)\"\n      }\n    }\n  ],\n  \"resolved\": [],\n  \"suppressed\": [\n    {\n      \"code\": \"rejected_before\",\n      \"signature\": \"cancel:부산화명 헬스클럽 자동결제\",\n      \"text\": \"지난번 거절하신 해지 제안(부산화명 헬스클럽 자동결제)은 이번에도 다시 올리지 않았습니다.\"\n    }\n  ],\n  \"ignored\": [],\n  \"metrics\": {\n    \"as_of\": \"2027-03-31\",\n    \"zero_date_prev\": \"2027-03-13\",\n    \"zero_date_new\": \"2027-04-13\",\n    \"p50_end_prev\": 83720,\n    \"p50_end_new\": 93772,\n    \"prob_touch_zero\": 0.704,\n    \"baseline_report\": \"rep-20270228-539df7\"\n  }\n}"
+        "result": "{\n  \"report_id\": \"rep-20270330-fef58e\",\n  \"decision\": \"alert\",\n  \"lines\": [\n    \"새 정기결제로 보이는 청구가 처음 잡혔습니다: 스포티파이 프리미엄 10,900원 (2027-03-27, 이번 명세서에서 처음 관측된 정기결제 후보 (1회)).\"\n  ],\n  \"reasons\": [\n    {\n      \"code\": \"new_recurring\",\n      \"text\": \"새 정기결제로 보이는 청구가 처음 잡혔습니다: 스포티파이 프리미엄 10,900원 (2027-03-27, 이번 명세서에서 처음 관측된 정기결제 후보 (1회)).\",\n      \"detail\": {\n        \"key\": \"스포티파이 프리미엄\",\n        \"name\": \"스포티파이 프리미엄\",\n        \"amount\": 10900,\n        \"date\": \"2027-03-27\",\n        \"category\": \"subscription\",\n        \"occurrences\": 1,\n        \"evidence\": \"이번 명세서에서 처음 관측된 정기결제 후보 (1회)\"\n      }\n    }\n  ],\n  \"resolved\": [],\n  \"suppressed\": [\n    {\n      \"code\": \"rejected_before\",\n      \"signature\": \"cancel:센텀 헬스클럽 자동결제\",\n      \"text\": \"지난번 거절하신 해지 제안(센텀 헬스클럽 자동결제)은 이번에도 다시 올리지 않았습니다.\"\n    }\n  ],\n  \"ignored\": [],\n  \"metrics\": {\n    \"as_of\": \"2027-03-31\",\n    \"zero_date_prev\": \"2027-03-13\",\n    \"zero_date_new\": \"2027-04-13\",\n    \"p50_end_prev\": 83720,\n    \"p50_end_new\": 93772,\n    \"prob_touch_zero\": 0.704,\n    \"baseline_report\": \"rep-20270228-8102f4\"\n  }\n}"
       },
       "status": "success",
       "extra": {
@@ -301,7 +301,7 @@
       }
     },
     {
-      "id": "46bfb404-9300-42e0-876a-6091c8eb9a74",
+      "id": "acec5d33-e8fb-422b-ac75-0579b5802e03",
       "name": "policy-decision",
       "run_type": "llm",
       "start_time": "2027-03-31T23:30:11.900Z",
@@ -326,7 +326,7 @@
       }
     },
     {
-      "id": "f1008e68-58cf-46e8-a2ef-166310085ae1",
+      "id": "6a88c743-e248-4b2d-91e8-45ab8dcf715b",
       "name": "propose_fix",
       "run_type": "tool",
       "start_time": "2027-03-31T23:30:12.750Z",
@@ -337,7 +337,7 @@
         }
       },
       "outputs": {
-        "result": "{\n  \"policy\": \"last_resort\",\n  \"baseline\": {\n    \"p10_zero_date\": \"2027-04-13\",\n    \"p10_zero_in_days\": 13,\n    \"p50_end\": 93772,\n    \"safe_to_spend_7d\": 90718\n  },\n  \"chosen\": [\n    {\n      \"kind\": \"plan_downgrade\",\n      \"target_id\": \"부산화명 헬스클럽 자동결제-\",\n      \"target_key\": \"부산화명 헬스클럽 자동결제\",\n      \"target_name\": \"부산화명 헬스클럽 자동결제\",\n      \"description\": \"부산화명 헬스클럽 자동결제 요금제를 절반 금액으로 낮춥니다.\",\n      \"cost_note\": \"기능이 줄어듭니다\",\n      \"signature\": \"plan_downgrade:부산화명 헬스클럽 자동결제\",\n      \"effect\": {\n        \"days_gained\": 2,\n        \"zero_in_days_before\": 13,\n        \"zero_in_days_after\": 15,\n        \"zero_date_after\": \"2027-04-15\",\n        \"p50_end_delta\": 42847,\n        \"monthly_amount\": 39000.0\n      }\n    },\n    {\n      \"kind\": \"spending_cap\",\n      \"target_id\": null,\n      \"target_key\": null,\n      \"target_name\": \"이번 주 지출 상한\",\n      \"description\": \"변동 지출을 30% 줄여 주당 34,000원 덜 쓰기.\",\n      \"cost_note\": \"오늘부터 바로 가능, 밖에서 사먹는 횟수를 줄이는 쪽\",\n      \"signature\": \"spending_cap:30\",\n      \"effect\": {\n        \"days_gained\": 34,\n        \"zero_in_days_before\": 13,\n        \"zero_in_days_after\": 47,\n        \"zero_date_after\": \"2027-05-17\",\n        \"p50_end_delta\": 245956,\n        \"weekly_cut_krw\": 34000\n      }\n    }\n  ],\n  \"suppressed\": [\n    {\n      \"kind\": \"cancel\",\n      \"target_name\": \"부산화명 헬스클럽 자동결제\",\n      \"signature\": \"cancel:부산화명 헬스클럽 자동결제\"\n    },\n    {\n      \"kind\": \"cancel\",\n      \"target_name\": \"넷플릭스\",\n      \"signature\": \"cancel:넷플릭스\"\n    },\n    {\n      \"kind\": \"cancel\",\n      \"target_name\": \"유튜브 프리미엄\",\n      \"signature\": \"cancel:유튜브 프리미엄\"\n    },\n    {\n      \"kind\": \"cancel\",\n      \"target_name\": \"스포티파이 프리미엄\",\n      \"signature\": \"cancel:스포티파이 프리미엄\"\n    }\n  ],\n  \"others_considered\": [\n    {\n      \"kind\": \"spending_cap\",\n      \"target_name\": \"이번 주 지출 상한\",\n      \"days_gained\": 3\n    },\n    {\n      \"kind\": \"plan_downgrade\",\n      \"target_name\": \"넷플릭스\",\n      \"days_gained\": 1\n    },\n    {\n      \"kind\": \"plan_downgrade\",\n      \"target_name\": \"유튜브 프리미엄\",\n      \"days_gained\": 1\n    },\n   … (+377자)"
+        "result": "{\n  \"policy\": \"last_resort\",\n  \"baseline\": {\n    \"p10_zero_date\": \"2027-04-13\",\n    \"p10_zero_in_days\": 13,\n    \"p50_end\": 93772,\n    \"safe_to_spend_7d\": 90718\n  },\n  \"chosen\": [\n    {\n      \"kind\": \"plan_downgrade\",\n      \"target_id\": \"센텀 헬스클럽 자동결제-\",\n      \"target_key\": \"센텀 헬스클럽 자동결제\",\n      \"target_name\": \"센텀 헬스클럽 자동결제\",\n      \"description\": \"센텀 헬스클럽 자동결제 요금제를 절반 금액으로 낮춥니다.\",\n      \"cost_note\": \"기능이 줄어듭니다\",\n      \"signature\": \"plan_downgrade:센텀 헬스클럽 자동결제\",\n      \"effect\": {\n        \"days_gained\": 2,\n        \"zero_in_days_before\": 13,\n        \"zero_in_days_after\": 15,\n        \"zero_date_after\": \"2027-04-15\",\n        \"p50_end_delta\": 42847,\n        \"monthly_amount\": 39000.0\n      }\n    },\n    {\n      \"kind\": \"spending_cap\",\n      \"target_id\": null,\n      \"target_key\": null,\n      \"target_name\": \"이번 주 지출 상한\",\n      \"description\": \"변동 지출을 30% 줄여 주당 34,000원 덜 쓰기.\",\n      \"cost_note\": \"오늘부터 바로 가능, 밖에서 사먹는 횟수를 줄이는 쪽\",\n      \"signature\": \"spending_cap:30\",\n      \"effect\": {\n        \"days_gained\": 34,\n        \"zero_in_days_before\": 13,\n        \"zero_in_days_after\": 47,\n        \"zero_date_after\": \"2027-05-17\",\n        \"p50_end_delta\": 245956,\n        \"weekly_cut_krw\": 34000\n      }\n    }\n  ],\n  \"suppressed\": [\n    {\n      \"kind\": \"cancel\",\n      \"target_name\": \"센텀 헬스클럽 자동결제\",\n      \"signature\": \"cancel:센텀 헬스클럽 자동결제\"\n    },\n    {\n      \"kind\": \"cancel\",\n      \"target_name\": \"넷플릭스\",\n      \"signature\": \"cancel:넷플릭스\"\n    },\n    {\n      \"kind\": \"cancel\",\n      \"target_name\": \"유튜브 프리미엄\",\n      \"signature\": \"cancel:유튜브 프리미엄\"\n    },\n    {\n      \"kind\": \"cancel\",\n      \"target_name\": \"스포티파이 프리미엄\",\n      \"signature\": \"cancel:스포티파이 프리미엄\"\n    }\n  ],\n  \"others_considered\": [\n    {\n      \"kind\": \"spending_cap\",\n      \"target_name\": \"이번 주 지출 상한\",\n      \"days_gained\": 3\n    },\n    {\n      \"kind\": \"plan_downgrade\",\n      \"target_name\": \"넷플릭스\",\n      \"days_gained\": 1\n    },\n    {\n      \"kind\": \"plan_downgrade\",\n      \"target_name\": \"유튜브 프리미엄\",\n      \"days_gained\": 1\n    },\n    {\n      \"kind… (+361자)"
       },
       "status": "success",
       "extra": {
@@ -345,7 +345,7 @@
       }
     },
     {
-      "id": "a0784525-5bc0-4e71-b08f-3a57c6998b01",
+      "id": "99737ecf-c487-4684-98d7-3788bd5dcca8",
       "name": "policy-decision",
       "run_type": "llm",
       "start_time": "2027-03-31T23:30:13.600Z",
@@ -368,7 +368,7 @@
       }
     },
     {
-      "id": "4936e79d-5aeb-45c0-a18c-390ca24d40b5",
+      "id": "43f5717b-a344-495f-a534-6edf12c11a53",
       "name": "write_weekly_card",
       "run_type": "tool",
       "start_time": "2027-03-31T23:30:14.450Z",
@@ -385,7 +385,7 @@
       }
     },
     {
-      "id": "650c3267-2115-43c5-8d6f-a141321c8cc9",
+      "id": "84cb0cf6-04fe-47c3-afa7-050eaf54e3a8",
       "name": "agent-message",
       "run_type": "llm",
       "start_time": "2027-03-31T23:30:15.300Z",
@@ -394,7 +394,7 @@
         "step": 18
       },
       "outputs": {
-        "text": "[Solvent Watch] 새 정기결제로 보이는 청구가 처음 잡혔습니다: 스포티파이 프리미엄 10,900원 (2027-03-27, 이번 명세서에서 처음 관측된 정기결제 후보 (1회)).\n\n이번 주 지출 상한 90,718원 · 60일 뒤 중간값 잔고 93,772원\n\n준비한 다음 단계\n· 부산화명 헬스클럽 자동결제 요금제를 절반 금액으로 낮춥니다. — 기능이 줄어듭니다\n· 변동 지출을 30% 줄여 주당 34,000원 덜 쓰기. — 오늘부터 바로 가능, 밖에서 사먹는 횟수를 줄이는 쪽\n\n지난번 거절하신 해지 제안(부산화명 헬스클럽 자동결제)은 이번에도 다시 올리지 않았습니다."
+        "text": "[Solvent Watch] 새 정기결제로 보이는 청구가 처음 잡혔습니다: 스포티파이 프리미엄 10,900원 (2027-03-27, 이번 명세서에서 처음 관측된 정기결제 후보 (1회)).\n\n이번 주 지출 상한 90,718원 · 60일 뒤 중간값 잔고 93,772원\n\n준비한 다음 단계\n· 센텀 헬스클럽 자동결제 요금제를 절반 금액으로 낮춥니다. — 기능이 줄어듭니다\n· 변동 지출을 30% 줄여 주당 34,000원 덜 쓰기. — 오늘부터 바로 가능, 밖에서 사먹는 횟수를 줄이는 쪽\n\n지난번 거절하신 해지 제안(센텀 헬스클럽 자동결제)은 이번에도 다시 올리지 않았습니다."
       }
     }
   ]

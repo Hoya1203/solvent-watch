@@ -1,11 +1,11 @@
 {
-  "report_id": "rep-20261130-a3a228",
+  "report_id": "rep-20261130-6beeb7",
   "generated_at": "2026-12-01T08:10:00+09:00",
   "as_of": "2026-11-30",
   "profile_source": "profile.json",
   "statement": {
     "path": "events/statement_2026-11-30.csv",
-    "fingerprint": "a3a228dbcefbad45",
+    "fingerprint": "6beeb71d76632e21",
     "period": {
       "start": "2026-09-01",
       "end": "2026-11-30"
@@ -220,9 +220,9 @@
   },
   "recurring": [
     {
-      "id": "손정보쌈 부산화명점 급여+",
-      "key": "손정보쌈 부산화명점 급여",
-      "name": "손정보쌈 부산화명점 급여",
+      "id": "별빛마트 해운대점 급여+",
+      "key": "별빛마트 해운대점 급여",
+      "name": "별빛마트 해운대점 급여",
       "category": "income",
       "sign": "in",
       "cadence": "biweekly",
@@ -262,9 +262,9 @@
       }
     },
     {
-      "id": "부산화명 헬스클럽 자동결제-",
-      "key": "부산화명 헬스클럽 자동결제",
-      "name": "부산화명 헬스클럽 자동결제",
+      "id": "센텀 헬스클럽 자동결제-",
+      "key": "센텀 헬스클럽 자동결제",
+      "name": "센텀 헬스클럽 자동결제",
       "category": "health",
       "sign": "out",
       "cadence": "monthly",
@@ -350,8 +350,8 @@
   "price_hikes": [],
   "income_streams": [
     {
-      "id": "손정보쌈 부산화명점 급여+",
-      "name": "손정보쌈 부산화명점 급여",
+      "id": "별빛마트 해운대점 급여+",
+      "name": "별빛마트 해운대점 급여",
       "amount": 203500.0,
       "latest_amount": 202000,
       "variability": 0.171990171990172,

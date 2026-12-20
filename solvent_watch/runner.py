@@ -139,7 +139,21 @@ class Runner:
             run_id=run_id,
         )
         graph = build_agent(ws, model=self.model)
-        config = {"configurable": {"thread_id": run_id}, "recursion_limit": 80}
+        # LangSmith reads run_name / tags / metadata from this config when
+        # LANGCHAIN_TRACING_V2=true and LANGSMITH_API_KEY are set, so the same
+        # run is findable by event id and run id in the LangSmith UI.
+        config = {
+            "configurable": {"thread_id": run_id},
+            "recursion_limit": 80,
+            "run_name": f"solvent-watch/{run_id}",
+            "tags": ["solvent-watch", str(event.get("kind") or "event")],
+            "metadata": {
+                "event_id": event.get("event_id"),
+                "run_id": run_id,
+                "as_of": event.get("as_of"),
+                "model": self.model or "local-policy",
+            },
+        }
 
         payload = {
             key: value

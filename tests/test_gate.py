@@ -141,7 +141,7 @@ def test_rejected_proposals_are_reported_as_suppressed():
         _report(),
         _report(report_id="rep-2", zero_in=10, prob=0.9),
         _profile(),
-        rejected_signatures={"cancel:부산화명 헬스클럽 자동결제"},
+        rejected_signatures={"cancel:센텀 헬스클럽 자동결제"},
     )
     assert verdict["suppressed"]
     assert "다시 올리지 않았습니다" in verdict["suppressed"][0]["text"]

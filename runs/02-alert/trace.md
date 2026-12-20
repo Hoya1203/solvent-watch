@@ -9,15 +9,15 @@
 
 | # | 도구 | 입력 | 결과(요약) |
 | --- | --- | --- | --- |
-| 1 | `read_profile` | `{}` | { "source": "profile.json", "name": "이주호", "monthly_savings_target_krw": 150000, "income": { "payday_window": [ 5, 22 ], |
-| 2 | `read_statement` | `{"path": "events/statement_2026-12-31.csv"}` | { "path": "events/statement_2026-12-31.csv", "fingerprint": "707ee1cc3c6fcc3a", "period": { "start": "2026-09-01", "end" |
-| 3 | `read_last_report` | `{}` | { "last_notified_report": { "report_id": "rep-20261130-a3a228", "as_of": "2026-11-30", "forecast": { "p10_zero_date": "2 |
-| 4 | `list_recurring` | `{"path": "events/statement_2026-12-31.csv"}` | { "recurring": [ { "name": "손정보쌈 부산화명점 급여", "sign": "in", "amount": 203500.0, "latest_amount": 196000, "cadence": "biwee |
+| 1 | `read_profile` | `{}` | { "source": "profile.json", "name": "김도윤", "monthly_savings_target_krw": 150000, "income": { "payday_window": [ 5, 22 ], |
+| 2 | `read_statement` | `{"path": "events/statement_2026-12-31.csv"}` | { "path": "events/statement_2026-12-31.csv", "fingerprint": "a35a8c160c96140c", "period": { "start": "2026-09-01", "end" |
+| 3 | `read_last_report` | `{}` | { "last_notified_report": { "report_id": "rep-20261130-6beeb7", "as_of": "2026-11-30", "forecast": { "p10_zero_date": "2 |
+| 4 | `list_recurring` | `{"path": "events/statement_2026-12-31.csv"}` | { "recurring": [ { "name": "별빛마트 해운대점 급여", "sign": "in", "amount": 203500.0, "latest_amount": 196000, "cadence": "biweek |
 | 5 | `simulate_60d` | `{"path": "events/statement_2026-12-31.csv"}` | { "start": "2026-12-31", "horizon_days": 60, "paths": 1200, "start_balance": 282340, "p10_zero_date": "2027-01-15", "pro |
-| 6 | `compare_with_last_report` | `{"path": "events/statement_2026-12-31.csv"}` | { "report_id": "rep-20261231-707ee1", "decision": "alert", "lines": [ "잔고가 0원에 닿기까지 46일 남았는데 이제 15일입니다 (31일 앞당겨짐, 기준 3일) |
+| 6 | `compare_with_last_report` | `{"path": "events/statement_2026-12-31.csv"}` | { "report_id": "rep-20261231-a35a8c", "decision": "alert", "lines": [ "잔고가 0원에 닿기까지 46일 남았는데 이제 15일입니다 (31일 앞당겨짐, 기준 3일) |
 | 7 | `propose_fix` | `{"path": "events/statement_2026-12-31.csv"}` | { "policy": "last_resort", "baseline": { "p10_zero_date": "2027-01-15", "p10_zero_in_days": 15, "p50_end": 128181, "safe |
 | 8 | `write_weekly_card` | `{}` | { "card_id": "card-20270101090500", "path": "state/cards/card-20270101090500.md", "lines": 17 } |
-| 9 | `draft_message` | `{"kind": "bill_date_shift", "target_key": "skt 통신요금 자동이체", "to": "SKT ` | { "draft_id": "draft-20270101090500-skt-통신요금-자동이체", "status": "draft", "preview": [ "안녕하세요. 이주호입니다.", "" ] } |
+| 9 | `draft_message` | `{"kind": "bill_date_shift", "target_key": "skt 통신요금 자동이체", "to": "SKT ` | { "draft_id": "draft-20270101090500-skt-통신요금-자동이체", "status": "draft", "preview": [ "안녕하세요. 김도윤입니다.", "" ] } |
 
 ## 경보 근거
 

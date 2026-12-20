@@ -1,6 +1,6 @@
 """Generate the example statements the demo replays.
 
-This is **synthetic data**: a persona-shaped bank export for 이주호 (the student in
+This is **synthetic data**: a persona-shaped bank export for 김도윤 (the student in
 profile.json), not a real account. It is generated from a fixed seed so every run
 of the repo sees identical numbers, and this generator is checked in so a judge
 can see exactly how the story was built — and change it.
@@ -66,13 +66,13 @@ ALLOWANCE = [
 ]
 
 BILLS = [
-    ("2026-09-05", "부산화명 헬스클럽 자동결제", 39_000),
-    ("2026-10-05", "부산화명 헬스클럽 자동결제", 39_000),
-    ("2026-11-05", "부산화명 헬스클럽 자동결제", 39_000),
-    ("2026-12-05", "부산화명 헬스클럽 자동결제", 39_000),
-    ("2027-01-05", "부산화명 헬스클럽 자동결제", 39_000),
-    ("2027-02-05", "부산화명 헬스클럽 자동결제", 39_000),
-    ("2027-03-05", "부산화명 헬스클럽 자동결제", 39_000),
+    ("2026-09-05", "센텀 헬스클럽 자동결제", 39_000),
+    ("2026-10-05", "센텀 헬스클럽 자동결제", 39_000),
+    ("2026-11-05", "센텀 헬스클럽 자동결제", 39_000),
+    ("2026-12-05", "센텀 헬스클럽 자동결제", 39_000),
+    ("2027-01-05", "센텀 헬스클럽 자동결제", 39_000),
+    ("2027-02-05", "센텀 헬스클럽 자동결제", 39_000),
+    ("2027-03-05", "센텀 헬스클럽 자동결제", 39_000),
     ("2026-09-08", "넷플릭스", 13_500),
     ("2026-10-08", "넷플릭스", 13_500),
     ("2026-11-08", "넷플릭스", 13_500),
@@ -104,8 +104,8 @@ BILLS = [
 # One-off spending that makes December the thin month: end-of-term books, a
 # dentist visit, a winter jacket. Not recurring, but they move the balance.
 ONE_OFFS = [
-    ("2026-12-05", "동아대 교재 구입", 45_000),
-    ("2026-12-10", "부산화명 치과의원", 35_000),
+    ("2026-12-05", "한빛대 교재 구입", 45_000),
+    ("2026-12-10", "센텀 치과의원", 35_000),
     # The row the bank later re-issues with a fuller description. Same money.
     ("2027-01-14", "GS25", 7_800),
 ]
@@ -117,21 +117,21 @@ SPEND_PERIODS = [
 ]
 
 MERCHANTS = [
-    ("GS25 부산화명점", 0.22),
-    ("CU 화명중앙점", 0.16),
-    ("김밥천국 화명점", 0.14),
-    ("이디야커피 화명점", 0.10),
+    ("GS25 센텀점", 0.22),
+    ("CU 센텀중앙점", 0.16),
+    ("김밥천국 센텀점", 0.14),
+    ("이디야커피 센텀점", 0.10),
     ("부산교통공사", 0.12),
     ("배달의민족", 0.09),
     ("쿠팡이츠", 0.05),
-    ("다이소 화명점", 0.05),
-    ("올리브영 화명점", 0.04),
+    ("다이소 센텀점", 0.05),
+    ("올리브영 센텀점", 0.04),
     ("무신사", 0.03),
 ]
 
 # One correction: the bank re-issues January with a description fixed. The amount
 # and date are identical, so this must not look like news.
-CORRECTIONS = {"2027-01-14": ("GS25", "GS25 부산화명점")}
+CORRECTIONS = {"2027-01-14": ("GS25", "GS25 센텀점")}
 
 
 def _spend_base(day: dt.date) -> float:
@@ -163,14 +163,14 @@ def build_rows(end: dt.date, *, corrected: bool = False) -> list[tuple[str, str,
         events.setdefault(day, []).append((desc, amount))
 
     for date_text, amount in SALARY:
-        add(date_text, "손정보쌈 부산화명점 급여", amount)
+        add(date_text, "별빛마트 해운대점 급여", amount)
     for date_text, amount in ALLOWANCE:
         add(date_text, "이체입금 부모님 용돈", amount)
     for date_text, desc, amount in BILLS:
         add(date_text, desc, -amount)
     for date_text, desc, amount in ONE_OFFS:
         if corrected and desc == "GS25":
-            desc = "GS25 부산화명점"
+            desc = "GS25 센텀점"
         add(date_text, desc, -amount)
 
     day = START

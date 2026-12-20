@@ -1,5 +1,5 @@
 {
-  "id": "b3a83fff-8823-419a-ab10-0d21b1505f53",
+  "id": "b64b6580-dcdd-4378-9051-a8c1b51d94b2",
   "run_id": "02-alert",
   "name": "solvent-watch/02-alert",
   "run_type": "chain",
@@ -50,12 +50,12 @@
         "path": "state/cards/card-20270101090500.md"
       }
     ],
-    "statement_fingerprint": "707ee1cc3c6fcc3a",
+    "statement_fingerprint": "a35a8c160c96140c",
     "model": "local-policy"
   },
   "child_runs": [
     {
-      "id": "634ee5de-5691-44eb-aa94-8fae84983497",
+      "id": "3293884c-c2d2-4f3e-9973-299ba1dd200f",
       "name": "policy-decision",
       "run_type": "llm",
       "start_time": "2027-01-01T00:05:01.700Z",
@@ -78,7 +78,7 @@
       }
     },
     {
-      "id": "bb7f4548-c6c1-42b8-9285-635c9ecf7dee",
+      "id": "262adb69-9a4c-450d-8867-7b622f033612",
       "name": "read_profile",
       "run_type": "tool",
       "start_time": "2027-01-01T00:05:02.550Z",
@@ -87,7 +87,7 @@
         "args": {}
       },
       "outputs": {
-        "result": "{\n  \"source\": \"profile.json\",\n  \"name\": \"이주호\",\n  \"monthly_savings_target_krw\": 150000,\n  \"income\": {\n    \"payday_window\": [\n      5,\n      22\n    ],\n    \"reliability\": 0.82,\n    \"note\": \"아르바이트 급여는 6일·21일 전후로 두 번 들어오지만 하루이틀 밀리는 일이 잦다.\"\n  },\n  \"preferences\": {\n    \"subscription_cancel\": \"last_resort\",\n    \"ranked_actions\": [\n      \"bill_date_shift\",\n      \"spending_cap\",\n      \"plan_downgrade\",\n      \"cancel\"\n    ],\n    \"max_actions_per_alert\": 2,\n    \"weekly_cap_floor_krw\": 70000,\n    \"note\": \"구독은 공부·생활에 쓰는 것이라 마지막 수단으로만 끊고, 결제일·납부일 조정을 먼저 본다.\"\n  },\n  \"silence\": {\n    \"zero_date_shift_days\": 3,\n    \"min_price_increase_krw\": 1000,\n    \"min_price_increase_pct\": 0.03,\n    \"alert_on_savings_goal\": true\n  },\n  \"channel\": {\n    \"email\": \"\",\n    \"quiet_hours\": [\n      23,\n      7\n    ],\n    \"primary\": \"고객센터 1:1 문의 메시지\"\n  },\n  \"team\": \"호야1203\",\n  \"about\": \"동아대학교 컴퓨터공학·금융학 복수전공, 손정보쌈 부산화명점 아르바이트\"\n}"
+        "result": "{\n  \"source\": \"profile.json\",\n  \"name\": \"김도윤\",\n  \"monthly_savings_target_krw\": 150000,\n  \"income\": {\n    \"payday_window\": [\n      5,\n      22\n    ],\n    \"reliability\": 0.82,\n    \"note\": \"아르바이트 급여는 6일·21일 전후로 두 번 들어오지만 하루이틀 밀리는 일이 잦다.\"\n  },\n  \"preferences\": {\n    \"subscription_cancel\": \"last_resort\",\n    \"ranked_actions\": [\n      \"bill_date_shift\",\n      \"spending_cap\",\n      \"plan_downgrade\",\n      \"cancel\"\n    ],\n    \"max_actions_per_alert\": 2,\n    \"weekly_cap_floor_krw\": 70000,\n    \"note\": \"구독은 공부·생활에 쓰는 것이라 마지막 수단으로만 끊고, 결제일·납부일 조정을 먼저 본다.\"\n  },\n  \"silence\": {\n    \"zero_date_shift_days\": 3,\n    \"min_price_increase_krw\": 1000,\n    \"min_price_increase_pct\": 0.03,\n    \"alert_on_savings_goal\": true\n  },\n  \"channel\": {\n    \"email\": \"\",\n    \"quiet_hours\": [\n      23,\n      7\n    ],\n    \"primary\": \"고객센터 1:1 문의 메시지\"\n  },\n  \"team\": \"호야1203\",\n  \"about\": \"한빛대학교 컴퓨터공학·금융학 복수전공, 별빛마트 해운대점 아르바이트\"\n}"
       },
       "status": "success",
       "extra": {
@@ -95,7 +95,7 @@
       }
     },
     {
-      "id": "de1961f2-d656-444c-aa0a-723555ca3ac5",
+      "id": "bd41e562-48e6-4705-abfe-142ed5dcc4e0",
       "name": "policy-decision",
       "run_type": "llm",
       "start_time": "2027-01-01T00:05:03.400Z",
@@ -120,7 +120,7 @@
       }
     },
     {
-      "id": "9927f7a4-3bcd-48d6-85d3-388360ba34ae",
+      "id": "3ee4addf-2241-4e00-96e9-feabe7568517",
       "name": "read_statement",
       "run_type": "tool",
       "start_time": "2027-01-01T00:05:04.250Z",
@@ -131,7 +131,7 @@
         }
       },
       "outputs": {
-        "result": "{\n  \"path\": \"events/statement_2026-12-31.csv\",\n  \"fingerprint\": \"707ee1cc3c6fcc3a\",\n  \"period\": {\n    \"start\": \"2026-09-01\",\n    \"end\": \"2026-12-31\"\n  },\n  \"rows\": 131,\n  \"skipped_rows\": [],\n  \"opening_balance\": 264000,\n  \"closing_balance\": 282340,\n  \"first_rows\": [\n    \"2026-09-01 | GS25 부산화명점 | -11,200 | food\",\n    \"2026-09-02 | 올리브영 화명점 | -20,500 | shopping\",\n    \"2026-09-03 | 배달의민족 | -18,800 | food\",\n    \"2026-09-05 | 배달의민족 | -15,100 | food\",\n    \"2026-09-05 | 부산화명 헬스클럽 자동결제 | -39,000 | health\",\n    \"2026-09-06 | CU 화명중앙점 | -23,700 | food\",\n    \"2026-09-06 | 손정보쌈 부산화명점 급여 | +205,000 | income\",\n    \"2026-09-08 | 김밥천국 화명점 | -22,700 | food\"\n  ],\n  \"last_rows\": [\n    \"2026-12-27 | 이체입금 부모님 용돈 | +100,000 | income\",\n    \"2026-12-28 | CU 화명중앙점 | -18,600 | food\",\n    \"2026-12-29 | GS25 부산화명점 | -15,400 | food\",\n    \"2026-12-30 | 이디야커피 화명점 | -18,400 | food\",\n    \"2026-12-31 | 김밥천국 화명점 | -4,200 | food\"\n  ]\n}"
+        "result": "{\n  \"path\": \"events/statement_2026-12-31.csv\",\n  \"fingerprint\": \"a35a8c160c96140c\",\n  \"period\": {\n    \"start\": \"2026-09-01\",\n    \"end\": \"2026-12-31\"\n  },\n  \"rows\": 131,\n  \"skipped_rows\": [],\n  \"opening_balance\": 264000,\n  \"closing_balance\": 282340,\n  \"first_rows\": [\n    \"2026-09-01 | GS25 센텀점 | -11,200 | food\",\n    \"2026-09-02 | 올리브영 센텀점 | -20,500 | shopping\",\n    \"2026-09-03 | 배달의민족 | -18,800 | food\",\n    \"2026-09-05 | 배달의민족 | -15,100 | food\",\n    \"2026-09-05 | 센텀 헬스클럽 자동결제 | -39,000 | health\",\n    \"2026-09-06 | CU 센텀중앙점 | -23,700 | food\",\n    \"2026-09-06 | 별빛마트 해운대점 급여 | +205,000 | income\",\n    \"2026-09-08 | 김밥천국 센텀점 | -22,700 | food\"\n  ],\n  \"last_rows\": [\n    \"2026-12-27 | 이체입금 부모님 용돈 | +100,000 | income\",\n    \"2026-12-28 | CU 센텀중앙점 | -18,600 | food\",\n    \"2026-12-29 | GS25 센텀점 | -15,400 | food\",\n    \"2026-12-30 | 이디야커피 센텀점 | -18,400 | food\",\n    \"2026-12-31 | 김밥천국 센텀점 | -4,200 | food\"\n  ]\n}"
       },
       "status": "success",
       "extra": {
@@ -139,7 +139,7 @@
       }
     },
     {
-      "id": "4cd0a4db-c63b-4166-9224-f068684f9402",
+      "id": "7bb1a853-5259-4dd5-8899-15a635c19415",
       "name": "policy-decision",
       "run_type": "llm",
       "start_time": "2027-01-01T00:05:05.100Z",
@@ -162,7 +162,7 @@
       }
     },
     {
-      "id": "e0c58b48-2559-4e60-b34b-dcc42f90f990",
+      "id": "f38b7f6c-9ce4-4be4-97b2-4485342c0cf8",
       "name": "read_last_report",
       "run_type": "tool",
       "start_time": "2027-01-01T00:05:05.950Z",
@@ -171,7 +171,7 @@
         "args": {}
       },
       "outputs": {
-        "result": "{\n  \"last_notified_report\": {\n    \"report_id\": \"rep-20261130-a3a228\",\n    \"as_of\": \"2026-11-30\",\n    \"forecast\": {\n      \"p10_zero_date\": \"2027-01-15\",\n      \"p50_end\": 288808,\n      \"prob_touch_zero\": 0.272\n    },\n    \"recurring\": [\n      {\n        \"name\": \"부산화명 헬스클럽 자동결제\",\n        \"amount\": 39000.0,\n        \"next_due_date\": \"2026-12-05\"\n      },\n      {\n        \"name\": \"SKT 통신요금 자동이체\",\n        \"amount\": 33000.0,\n        \"next_due_date\": \"2026-12-15\"\n      },\n      {\n        \"name\": \"넷플릭스\",\n        \"amount\": 13500.0,\n        \"next_due_date\": \"2026-12-08\"\n      },\n      {\n        \"name\": \"쿠팡와우 멤버십\",\n        \"amount\": 7890.0,\n        \"next_due_date\": \"2026-12-20\"\n      }\n    ],\n    \"suspected_new\": [],\n    \"price_hikes\": []\n  }\n}"
+        "result": "{\n  \"last_notified_report\": {\n    \"report_id\": \"rep-20261130-6beeb7\",\n    \"as_of\": \"2026-11-30\",\n    \"forecast\": {\n      \"p10_zero_date\": \"2027-01-15\",\n      \"p50_end\": 288808,\n      \"prob_touch_zero\": 0.272\n    },\n    \"recurring\": [\n      {\n        \"name\": \"센텀 헬스클럽 자동결제\",\n        \"amount\": 39000.0,\n        \"next_due_date\": \"2026-12-05\"\n      },\n      {\n        \"name\": \"SKT 통신요금 자동이체\",\n        \"amount\": 33000.0,\n        \"next_due_date\": \"2026-12-15\"\n      },\n      {\n        \"name\": \"넷플릭스\",\n        \"amount\": 13500.0,\n        \"next_due_date\": \"2026-12-08\"\n      },\n      {\n        \"name\": \"쿠팡와우 멤버십\",\n        \"amount\": 7890.0,\n        \"next_due_date\": \"2026-12-20\"\n      }\n    ],\n    \"suspected_new\": [],\n    \"price_hikes\": []\n  }\n}"
       },
       "status": "success",
       "extra": {
@@ -179,7 +179,7 @@
       }
     },
     {
-      "id": "74ec734d-544e-43e8-bc2e-ba6069830246",
+      "id": "6e6e4df2-b3ca-4641-97d0-69cae5f2ab52",
       "name": "policy-decision",
       "run_type": "llm",
       "start_time": "2027-01-01T00:05:06.800Z",
@@ -204,7 +204,7 @@
       }
     },
     {
-      "id": "e7431b45-c4e8-4554-a3dd-349e621817d1",
+      "id": "ddb2871d-13bc-42df-836e-df841fa84e5e",
       "name": "list_recurring",
       "run_type": "tool",
       "start_time": "2027-01-01T00:05:07.650Z",
@@ -215,7 +215,7 @@
         }
       },
       "outputs": {
-        "result": "{\n  \"recurring\": [\n    {\n      \"name\": \"손정보쌈 부산화명점 급여\",\n      \"sign\": \"in\",\n      \"amount\": 203500.0,\n      \"latest_amount\": 196000,\n      \"cadence\": \"biweekly\",\n      \"next_due_date\": \"2027-01-04\",\n      \"occurrences\": 8,\n      \"confidence\": 0.94,\n      \"evidence\": {\n        \"intervals\": [\n          15,\n          15,\n          15,\n          16,\n          15,\n          15,\n          15\n        ],\n        \"regularity\": 1.0,\n        \"spread\": 0.044\n      },\n      \"flags\": {\n        \"price_hike\": false,\n        \"price_hike_amount\": 0,\n        \"trial\": false,\n        \"varies\": false,\n        \"duplicate_of\": null,\n        \"job\": null\n      }\n    },\n    {\n      \"name\": \"이체입금 부모님 용돈\",\n      \"sign\": \"in\",\n      \"amount\": 100000.0,\n      \"latest_amount\": 100000,\n      \"cadence\": \"monthly\",\n      \"next_due_date\": \"2027-01-27\",\n      \"occurrences\": 4,\n      \"confidence\": 0.9,\n      \"evidence\": {\n        \"intervals\": [\n          32,\n          30,\n          31\n        ],\n        \"regularity\": 1.0,\n        \"spread\": 0.0\n      },\n      \"flags\": {\n        \"price_hike\": false,\n        \"price_hike_amount\": 0,\n        \"trial\": false,\n        \"varies\": false,\n        \"duplicate_of\": null,\n        \"job\": null\n      }\n    },\n    {\n      \"name\": \"부산화명 헬스클럽 자동결제\",\n      \"sign\": \"out\",\n      \"amount\": 39000.0,\n      \"latest_amount\": 39000,\n      \"cadence\": \"monthly\",\n      \"next_due_date\": \"2027-01-05\",\n      \"occurrences\": 4,\n      \"confidence\": 0.9,\n      \"evidence\": {\n        \"intervals\": [\n          30,\n          31,\n          30\n        ],\n        \"regularity\": 1.0,\n        \"spread\": 0.0\n      },\n      \"flags\": {\n        \"price_hike\": false,\n        \"price_hike_amount\": 0,\n        \"trial\": false,\n        \"varies\": false,\n        \"duplicate_of\": null,\n        \"job\": null\n      }\n    },\n    {\n      \"name\": \"SKT 통신요금 자동이체\",\n      \"sign\": \"out\",\n      \"amount\": 33000.0,\n      \"latest_amount\": 33000,\n      \"cadence\": \"monthly\",\n      \"next_due_date\": \"2027-01-15\",\n      \"occurrences\": 4,\n  … (+1749자)"
+        "result": "{\n  \"recurring\": [\n    {\n      \"name\": \"별빛마트 해운대점 급여\",\n      \"sign\": \"in\",\n      \"amount\": 203500.0,\n      \"latest_amount\": 196000,\n      \"cadence\": \"biweekly\",\n      \"next_due_date\": \"2027-01-04\",\n      \"occurrences\": 8,\n      \"confidence\": 0.94,\n      \"evidence\": {\n        \"intervals\": [\n          15,\n          15,\n          15,\n          16,\n          15,\n          15,\n          15\n        ],\n        \"regularity\": 1.0,\n        \"spread\": 0.044\n      },\n      \"flags\": {\n        \"price_hike\": false,\n        \"price_hike_amount\": 0,\n        \"trial\": false,\n        \"varies\": false,\n        \"duplicate_of\": null,\n        \"job\": null\n      }\n    },\n    {\n      \"name\": \"이체입금 부모님 용돈\",\n      \"sign\": \"in\",\n      \"amount\": 100000.0,\n      \"latest_amount\": 100000,\n      \"cadence\": \"monthly\",\n      \"next_due_date\": \"2027-01-27\",\n      \"occurrences\": 4,\n      \"confidence\": 0.9,\n      \"evidence\": {\n        \"intervals\": [\n          32,\n          30,\n          31\n        ],\n        \"regularity\": 1.0,\n        \"spread\": 0.0\n      },\n      \"flags\": {\n        \"price_hike\": false,\n        \"price_hike_amount\": 0,\n        \"trial\": false,\n        \"varies\": false,\n        \"duplicate_of\": null,\n        \"job\": null\n      }\n    },\n    {\n      \"name\": \"센텀 헬스클럽 자동결제\",\n      \"sign\": \"out\",\n      \"amount\": 39000.0,\n      \"latest_amount\": 39000,\n      \"cadence\": \"monthly\",\n      \"next_due_date\": \"2027-01-05\",\n      \"occurrences\": 4,\n      \"confidence\": 0.9,\n      \"evidence\": {\n        \"intervals\": [\n          30,\n          31,\n          30\n        ],\n        \"regularity\": 1.0,\n        \"spread\": 0.0\n      },\n      \"flags\": {\n        \"price_hike\": false,\n        \"price_hike_amount\": 0,\n        \"trial\": false,\n        \"varies\": false,\n        \"duplicate_of\": null,\n        \"job\": null\n      }\n    },\n    {\n      \"name\": \"SKT 통신요금 자동이체\",\n      \"sign\": \"out\",\n      \"amount\": 33000.0,\n      \"latest_amount\": 33000,\n      \"cadence\": \"monthly\",\n      \"next_due_date\": \"2027-01-15\",\n      \"occurrences\": 4,\n     … (+1746자)"
       },
       "status": "success",
       "extra": {
@@ -223,7 +223,7 @@
       }
     },
     {
-      "id": "64df2893-f9ff-4961-95e5-bb467d9f4bfb",
+      "id": "4d412862-470d-45b6-8f4c-a6ce8d7a1c6b",
       "name": "policy-decision",
       "run_type": "llm",
       "start_time": "2027-01-01T00:05:08.500Z",
@@ -248,7 +248,7 @@
       }
     },
     {
-      "id": "34bfb4b7-f460-4813-8afc-6a7e51c9d5ee",
+      "id": "fa88f077-5866-46a2-a163-af2192821a6c",
       "name": "simulate_60d",
       "run_type": "tool",
       "start_time": "2027-01-01T00:05:09.350Z",
@@ -259,7 +259,7 @@
         }
       },
       "outputs": {
-        "result": "{\n  \"start\": \"2026-12-31\",\n  \"horizon_days\": 60,\n  \"paths\": 1200,\n  \"start_balance\": 282340,\n  \"p10_zero_date\": \"2027-01-15\",\n  \"prob_touch_zero\": 0.58,\n  \"p10_trough\": -271918,\n  \"p50_end\": 128181,\n  \"monthly_saving_p50\": -78210,\n  \"p10_end\": -264511,\n  \"safe_to_spend_7d\": 131955,\n  \"monthly_savings_target\": 150000,\n  \"next_income\": [\n    {\n      \"name\": \"손정보쌈 부산화명점 급여\",\n      \"amount\": 203500.0,\n      \"due\": \"2027-01-04\"\n    },\n    {\n      \"name\": \"이체입금 부모님 용돈\",\n      \"amount\": 100000.0,\n      \"due\": \"2027-01-27\"\n    }\n  ],\n  \"curve_note\": \"p10은 1,200경로 중 하위 10% 경로의 잔고입니다.\"\n}"
+        "result": "{\n  \"start\": \"2026-12-31\",\n  \"horizon_days\": 60,\n  \"paths\": 1200,\n  \"start_balance\": 282340,\n  \"p10_zero_date\": \"2027-01-15\",\n  \"prob_touch_zero\": 0.58,\n  \"p10_trough\": -271918,\n  \"p50_end\": 128181,\n  \"monthly_saving_p50\": -78210,\n  \"p10_end\": -264511,\n  \"safe_to_spend_7d\": 131955,\n  \"monthly_savings_target\": 150000,\n  \"next_income\": [\n    {\n      \"name\": \"별빛마트 해운대점 급여\",\n      \"amount\": 203500.0,\n      \"due\": \"2027-01-04\"\n    },\n    {\n      \"name\": \"이체입금 부모님 용돈\",\n      \"amount\": 100000.0,\n      \"due\": \"2027-01-27\"\n    }\n  ],\n  \"curve_note\": \"p10은 1,200경로 중 하위 10% 경로의 잔고입니다.\"\n}"
       },
       "status": "success",
       "extra": {
@@ -267,7 +267,7 @@
       }
     },
     {
-      "id": "b33755bb-1c33-4612-9085-818c2d7a9558",
+      "id": "84bfdbb1-e55a-422c-a736-c41f27b71a2c",
       "name": "policy-decision",
       "run_type": "llm",
       "start_time": "2027-01-01T00:05:10.200Z",
@@ -292,7 +292,7 @@
       }
     },
     {
-      "id": "287b7eaf-a2c3-4de7-83df-3f5ed6d04ab4",
+      "id": "310a3975-797b-46f3-9012-89ec4e2666b3",
       "name": "compare_with_last_report",
       "run_type": "tool",
       "start_time": "2027-01-01T00:05:11.050Z",
@@ -303,7 +303,7 @@
         }
       },
       "outputs": {
-        "result": "{\n  \"report_id\": \"rep-20261231-707ee1\",\n  \"decision\": \"alert\",\n  \"lines\": [\n    \"잔고가 0원에 닿기까지 46일 남았는데 이제 15일입니다 (31일 앞당겨짐, 기준 3일).\",\n    \"새 정기결제로 보이는 청구가 처음 잡혔습니다: 유튜브 프리미엄 14,900원 (2026-12-03, 이번 명세서에서 처음 관측된 정기결제 후보 (1회)).\",\n    \"넷플릭스 요금이 13,500원 → 17,000원로 3,500원 올랐습니다.\",\n    \"지금 속도면 한 달에 78,210원씩 줄어듭니다. 프로필의 월 저축 목표 150,000원에 228,210원 모자랍니다.\"\n  ],\n  \"reasons\": [\n    {\n      \"code\": \"zero_date_shift\",\n      \"text\": \"잔고가 0원에 닿기까지 46일 남았는데 이제 15일입니다 (31일 앞당겨짐, 기준 3일).\",\n      \"detail\": {\n        \"from\": \"2027-01-15\",\n        \"to\": \"2027-01-15\",\n        \"days\": 31,\n        \"prev_in_days\": 46,\n        \"new_in_days\": 15\n      }\n    },\n    {\n      \"code\": \"new_recurring\",\n      \"text\": \"새 정기결제로 보이는 청구가 처음 잡혔습니다: 유튜브 프리미엄 14,900원 (2026-12-03, 이번 명세서에서 처음 관측된 정기결제 후보 (1회)).\",\n      \"detail\": {\n        \"key\": \"유튜브 프리미엄\",\n        \"name\": \"유튜브 프리미엄\",\n        \"amount\": 14900,\n        \"date\": \"2026-12-03\",\n        \"category\": \"subscription\",\n        \"occurrences\": 1,\n        \"evidence\": \"이번 명세서에서 처음 관측된 정기결제 후보 (1회)\"\n      }\n    },\n    {\n      \"code\": \"price_hike\",\n      \"text\": \"넷플릭스 요금이 13,500원 → 17,000원로 3,500원 올랐습니다.\",\n      \"detail\": {\n        \"key\": \"넷플릭스\",\n        \"name\": \"넷플릭스\",\n        \"prev_amount\": 13500,\n        \"amount\": 17000,\n        \"delta\": 3500,\n        \"pct\": 0.259\n      }\n    },\n    {\n      \"code\": \"savings_goal\",\n      \"text\": \"지금 속도면 한 달에 78,210원씩 줄어듭니다. 프로필의 월 저축 목표 150,000원에 228,210원 모자랍니다.\",\n      \"detail\": {\n        \"target\": 150000,\n        \"monthly_saving_p50\": -78210\n      }\n    }\n  ],\n  \"resolved\": [],\n  \"suppressed\": [],\n  \"ignored\": [],\n  \"metrics\": {\n    \"as_of\": \"2026-12-31\",\n    \"zero_date_prev\": \"2027-01-15\",\n    \"zero_date_new\": \"2027-01-15\",\n    \"p50_end_prev\": 288808,\n    \"p50_end_new\": 128181,\n    \"prob_touch_zero\": 0.58,\n    \"baseline_report\": \"rep-20261130-a3a228\"\n  }\n}"
+        "result": "{\n  \"report_id\": \"rep-20261231-a35a8c\",\n  \"decision\": \"alert\",\n  \"lines\": [\n    \"잔고가 0원에 닿기까지 46일 남았는데 이제 15일입니다 (31일 앞당겨짐, 기준 3일).\",\n    \"새 정기결제로 보이는 청구가 처음 잡혔습니다: 유튜브 프리미엄 14,900원 (2026-12-03, 이번 명세서에서 처음 관측된 정기결제 후보 (1회)).\",\n    \"넷플릭스 요금이 13,500원 → 17,000원로 3,500원 올랐습니다.\",\n    \"지금 속도면 한 달에 78,210원씩 줄어듭니다. 프로필의 월 저축 목표 150,000원에 228,210원 모자랍니다.\"\n  ],\n  \"reasons\": [\n    {\n      \"code\": \"zero_date_shift\",\n      \"text\": \"잔고가 0원에 닿기까지 46일 남았는데 이제 15일입니다 (31일 앞당겨짐, 기준 3일).\",\n      \"detail\": {\n        \"from\": \"2027-01-15\",\n        \"to\": \"2027-01-15\",\n        \"days\": 31,\n        \"prev_in_days\": 46,\n        \"new_in_days\": 15\n      }\n    },\n    {\n      \"code\": \"new_recurring\",\n      \"text\": \"새 정기결제로 보이는 청구가 처음 잡혔습니다: 유튜브 프리미엄 14,900원 (2026-12-03, 이번 명세서에서 처음 관측된 정기결제 후보 (1회)).\",\n      \"detail\": {\n        \"key\": \"유튜브 프리미엄\",\n        \"name\": \"유튜브 프리미엄\",\n        \"amount\": 14900,\n        \"date\": \"2026-12-03\",\n        \"category\": \"subscription\",\n        \"occurrences\": 1,\n        \"evidence\": \"이번 명세서에서 처음 관측된 정기결제 후보 (1회)\"\n      }\n    },\n    {\n      \"code\": \"price_hike\",\n      \"text\": \"넷플릭스 요금이 13,500원 → 17,000원로 3,500원 올랐습니다.\",\n      \"detail\": {\n        \"key\": \"넷플릭스\",\n        \"name\": \"넷플릭스\",\n        \"prev_amount\": 13500,\n        \"amount\": 17000,\n        \"delta\": 3500,\n        \"pct\": 0.259\n      }\n    },\n    {\n      \"code\": \"savings_goal\",\n      \"text\": \"지금 속도면 한 달에 78,210원씩 줄어듭니다. 프로필의 월 저축 목표 150,000원에 228,210원 모자랍니다.\",\n      \"detail\": {\n        \"target\": 150000,\n        \"monthly_saving_p50\": -78210\n      }\n    }\n  ],\n  \"resolved\": [],\n  \"suppressed\": [],\n  \"ignored\": [],\n  \"metrics\": {\n    \"as_of\": \"2026-12-31\",\n    \"zero_date_prev\": \"2027-01-15\",\n    \"zero_date_new\": \"2027-01-15\",\n    \"p50_end_prev\": 288808,\n    \"p50_end_new\": 128181,\n    \"prob_touch_zero\": 0.58,\n    \"baseline_report\": \"rep-20261130-6beeb7\"\n  }\n}"
       },
       "status": "success",
       "extra": {
@@ -311,7 +311,7 @@
       }
     },
     {
-      "id": "d8ecf6ea-dc5a-4d54-a839-f5dfc58e34ed",
+      "id": "51d11f01-14bb-476f-b9f7-5b11aef94f88",
       "name": "policy-decision",
       "run_type": "llm",
       "start_time": "2027-01-01T00:05:11.900Z",
@@ -336,7 +336,7 @@
       }
     },
     {
-      "id": "35b0069f-27af-4b51-aa8c-f39359d9507e",
+      "id": "0688458d-9be0-4305-ae93-118b06a4986c",
       "name": "propose_fix",
       "run_type": "tool",
       "start_time": "2027-01-01T00:05:12.750Z",
@@ -347,7 +347,7 @@
         }
       },
       "outputs": {
-        "result": "{\n  \"policy\": \"last_resort\",\n  \"baseline\": {\n    \"p10_zero_date\": \"2027-01-15\",\n    \"p10_zero_in_days\": 15,\n    \"p50_end\": 128181,\n    \"safe_to_spend_7d\": 131955\n  },\n  \"chosen\": [\n    {\n      \"kind\": \"bill_date_shift\",\n      \"target_id\": \"skt 통신요금 자동이체-\",\n      \"target_key\": \"skt 통신요금 자동이체\",\n      \"target_name\": \"SKT 통신요금 자동이체\",\n      \"description\": \"SKT 통신요금 자동이체 납부일을 7일 뒤(15일 → 22일)로 옮겨 급여 입금 뒤로 보냅니다.\",\n      \"cost_note\": \"금액·요금제 변경 없음 (같은 금액을 며칠 늦게 냅니다)\",\n      \"signature\": \"bill_date_shift:skt 통신요금 자동이체\",\n      \"effect\": {\n        \"days_gained\": 2,\n        \"zero_in_days_before\": 15,\n        \"zero_in_days_after\": 17,\n        \"zero_date_after\": \"2027-01-17\",\n        \"p50_end_delta\": 4996,\n        \"monthly_amount\": 33000.0\n      },\n      \"from_date\": \"매월 15일\",\n      \"to_date\": \"매월 22일\",\n      \"shift_days\": 7\n    },\n    {\n      \"kind\": \"spending_cap\",\n      \"target_id\": null,\n      \"target_key\": null,\n      \"target_name\": \"이번 주 지출 상한\",\n      \"description\": \"변동 지출을 30% 줄여 주당 34,000원 덜 쓰기.\",\n      \"cost_note\": \"오늘부터 바로 가능, 밖에서 사먹는 횟수를 줄이는 쪽\",\n      \"signature\": \"spending_cap:30\",\n      \"effect\": {\n        \"days_gained\": 42,\n        \"zero_in_days_before\": 15,\n        \"zero_in_days_after\": 57,\n        \"zero_date_after\": \"2027-02-26\",\n        \"p50_end_delta\": 247141,\n        \"weekly_cut_krw\": 34000\n      }\n    }\n  ],\n  \"suppressed\": [],\n  \"others_considered\": [\n    {\n      \"kind\": \"spending_cap\",\n      \"target_name\": \"이번 주 지출 상한\",\n      \"days_gained\": 2\n    },\n    {\n      \"kind\": \"cancel\",\n      \"target_name\": \"부산화명 헬스클럽 자동결제\",\n      \"days_gained\": 2\n    }\n  ]\n}"
+        "result": "{\n  \"policy\": \"last_resort\",\n  \"baseline\": {\n    \"p10_zero_date\": \"2027-01-15\",\n    \"p10_zero_in_days\": 15,\n    \"p50_end\": 128181,\n    \"safe_to_spend_7d\": 131955\n  },\n  \"chosen\": [\n    {\n      \"kind\": \"bill_date_shift\",\n      \"target_id\": \"skt 통신요금 자동이체-\",\n      \"target_key\": \"skt 통신요금 자동이체\",\n      \"target_name\": \"SKT 통신요금 자동이체\",\n      \"description\": \"SKT 통신요금 자동이체 납부일을 7일 뒤(15일 → 22일)로 옮겨 급여 입금 뒤로 보냅니다.\",\n      \"cost_note\": \"금액·요금제 변경 없음 (같은 금액을 며칠 늦게 냅니다)\",\n      \"signature\": \"bill_date_shift:skt 통신요금 자동이체\",\n      \"effect\": {\n        \"days_gained\": 2,\n        \"zero_in_days_before\": 15,\n        \"zero_in_days_after\": 17,\n        \"zero_date_after\": \"2027-01-17\",\n        \"p50_end_delta\": 4996,\n        \"monthly_amount\": 33000.0\n      },\n      \"from_date\": \"매월 15일\",\n      \"to_date\": \"매월 22일\",\n      \"shift_days\": 7\n    },\n    {\n      \"kind\": \"spending_cap\",\n      \"target_id\": null,\n      \"target_key\": null,\n      \"target_name\": \"이번 주 지출 상한\",\n      \"description\": \"변동 지출을 30% 줄여 주당 34,000원 덜 쓰기.\",\n      \"cost_note\": \"오늘부터 바로 가능, 밖에서 사먹는 횟수를 줄이는 쪽\",\n      \"signature\": \"spending_cap:30\",\n      \"effect\": {\n        \"days_gained\": 42,\n        \"zero_in_days_before\": 15,\n        \"zero_in_days_after\": 57,\n        \"zero_date_after\": \"2027-02-26\",\n        \"p50_end_delta\": 247141,\n        \"weekly_cut_krw\": 34000\n      }\n    }\n  ],\n  \"suppressed\": [],\n  \"others_considered\": [\n    {\n      \"kind\": \"spending_cap\",\n      \"target_name\": \"이번 주 지출 상한\",\n      \"days_gained\": 2\n    },\n    {\n      \"kind\": \"cancel\",\n      \"target_name\": \"센텀 헬스클럽 자동결제\",\n      \"days_gained\": 2\n    }\n  ]\n}"
       },
       "status": "success",
       "extra": {
@@ -355,7 +355,7 @@
       }
     },
     {
-      "id": "0549919c-5217-429d-bed2-863f4ea9baa3",
+      "id": "fa2da524-b714-4886-ac6d-061ab9f857bd",
       "name": "policy-decision",
       "run_type": "llm",
       "start_time": "2027-01-01T00:05:13.600Z",
@@ -378,7 +378,7 @@
       }
     },
     {
-      "id": "76d5cc43-09a8-4481-91de-c244572b6b6c",
+      "id": "1ea24a20-5054-4f88-bb15-11ca240a2f67",
       "name": "write_weekly_card",
       "run_type": "tool",
       "start_time": "2027-01-01T00:05:14.450Z",
@@ -395,7 +395,7 @@
       }
     },
     {
-      "id": "b1a13b98-14db-4fc5-9ebc-1de11c6af01e",
+      "id": "7516ab80-0ae4-4d52-91bb-35807d9a0b24",
       "name": "policy-decision",
       "run_type": "llm",
       "start_time": "2027-01-01T00:05:15.300Z",
@@ -413,7 +413,7 @@
               "target_key": "skt 통신요금 자동이체",
               "to": "SKT 통신요금 자동이체 고객센터 1:1 문의",
               "subject": "SKT 통신요금 자동이체 납부일 변경 요청",
-              "body": "안녕하세요. 이주호입니다.\n\nSKT 통신요금 자동이체 납부일을 매월 15일에서 매월 22일로 바꿔 주실 수 있을까요?\n\n제 소득이 매달 6일과 21일 전후로 두 번 들어옵니다. 지금 납부일은 급여가 들어오기 전 주에 걸려, 60일 전망에서 잔고가 0원까지 내려가는 날이 생깁니다. 그렇게 하면 같은 금액을 내고도 0원에 닿는 날이 15일 → 17일로 2일 늦춰집니다.\n\n금액이나 요금제 변경은 원하지 않고, 납부일만 조정 부탁드립니다.\n\n감사합니다.\n이주호"
+              "body": "안녕하세요. 김도윤입니다.\n\nSKT 통신요금 자동이체 납부일을 매월 15일에서 매월 22일로 바꿔 주실 수 있을까요?\n\n제 소득이 매달 6일과 21일 전후로 두 번 들어옵니다. 지금 납부일은 급여가 들어오기 전 주에 걸려, 60일 전망에서 잔고가 0원까지 내려가는 날이 생깁니다. 그렇게 하면 같은 금액을 내고도 0원에 닿는 날이 15일 → 17일로 2일 늦춰집니다.\n\n금액이나 요금제 변경은 원하지 않고, 납부일만 조정 부탁드립니다.\n\n감사합니다.\n김도윤"
             }
           }
         ]
@@ -424,7 +424,7 @@
       }
     },
     {
-      "id": "d7b3f32d-80e7-4a0f-9822-27ddc24ee63a",
+      "id": "176f9687-107e-4930-b843-8b41f3a9eded",
       "name": "draft_message",
       "run_type": "tool",
       "start_time": "2027-01-01T00:05:16.150Z",
@@ -435,11 +435,11 @@
           "target_key": "skt 통신요금 자동이체",
           "to": "SKT 통신요금 자동이체 고객센터 1:1 문의",
           "subject": "SKT 통신요금 자동이체 납부일 변경 요청",
-          "body": "안녕하세요. 이주호입니다.\n\nSKT 통신요금 자동이체 납부일을 매월 15일에서 매월 22일로 바꿔 주실 수 있을까요?\n\n제 소득이 매달 6일과 21일 전후로 두 번 들어옵니다. 지금 납부일은 급여가 들어오기 전 주에 걸려, 60일 전망에서 잔고가 0원까지 내려가는 날이 생깁니다. 그렇게 하면 같은 금액을 내고도 0원에 닿는 날이 15일 → 17일로 2일 늦춰집니다.\n\n금액이나 요금제 변경은 원하지 않고, 납부일만 조정 부탁드립니다.\n\n감사합니다.\n이주호"
+          "body": "안녕하세요. 김도윤입니다.\n\nSKT 통신요금 자동이체 납부일을 매월 15일에서 매월 22일로 바꿔 주실 수 있을까요?\n\n제 소득이 매달 6일과 21일 전후로 두 번 들어옵니다. 지금 납부일은 급여가 들어오기 전 주에 걸려, 60일 전망에서 잔고가 0원까지 내려가는 날이 생깁니다. 그렇게 하면 같은 금액을 내고도 0원에 닿는 날이 15일 → 17일로 2일 늦춰집니다.\n\n금액이나 요금제 변경은 원하지 않고, 납부일만 조정 부탁드립니다.\n\n감사합니다.\n김도윤"
         }
       },
       "outputs": {
-        "result": "{\n  \"draft_id\": \"draft-20270101090500-skt-통신요금-자동이체\",\n  \"status\": \"draft\",\n  \"preview\": [\n    \"안녕하세요. 이주호입니다.\",\n    \"\"\n  ]\n}"
+        "result": "{\n  \"draft_id\": \"draft-20270101090500-skt-통신요금-자동이체\",\n  \"status\": \"draft\",\n  \"preview\": [\n    \"안녕하세요. 김도윤입니다.\",\n    \"\"\n  ]\n}"
       },
       "status": "success",
       "extra": {
@@ -447,7 +447,7 @@
       }
     },
     {
-      "id": "78abba9b-c086-428b-978e-276527caaff6",
+      "id": "487ecabb-cfbe-4c04-bc12-bec16ce914f9",
       "name": "policy-decision",
       "run_type": "llm",
       "start_time": "2027-01-01T00:05:17.000Z",

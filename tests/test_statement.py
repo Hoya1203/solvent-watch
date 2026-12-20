@@ -8,8 +8,8 @@ from solvent_watch.statement import parse_text
 def test_reads_korean_debit_credit_layout():
     text = (
         "거래일시,적요,출금액,입금액,잔액\n"
-        '2026-11-01,GS25 부산화명점,"4,500",,"95,500"\n'
-        '2026-11-06,손정보쌈 부산화명점 급여,,"205,000","300,500"\n'
+        '2026-11-01,GS25 센텀점,"4,500",,"95,500"\n'
+        '2026-11-06,별빛마트 해운대점 급여,,"205,000","300,500"\n'
     )
     statement = parse_text(text)
     assert len(statement.rows) == 2
@@ -20,7 +20,7 @@ def test_reads_korean_debit_credit_layout():
 
 
 def test_reads_card_signed_amount_layout():
-    text = "date,description,amount\n2026-11-02,CU 화명중앙점,-3200\n2026-11-03,환불,3200\n"
+    text = "date,description,amount\n2026-11-02,CU 센텀중앙점,-3200\n2026-11-03,환불,3200\n"
     statement = parse_text(text)
     assert [row.amount for row in statement.rows] == [-3200, 3200]
 

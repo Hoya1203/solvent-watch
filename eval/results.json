@@ -1,0 +1,606 @@
+{
+  "generated_at": "2026-12-20T08:09:36+00:00",
+  "total": 30,
+  "passed": 30,
+  "groups": {
+    "판정": {
+      "total": 17,
+      "passed": 17
+    },
+    "개인화": {
+      "total": 5,
+      "passed": 5
+    },
+    "예제 8장면": {
+      "total": 8,
+      "passed": 8
+    }
+  },
+  "cases": [
+    {
+      "id": "g01",
+      "group": "판정",
+      "title": "이미 처리한 지문과 같은 명세서는 중복",
+      "expected": {
+        "decision": "duplicate",
+        "codes": [
+          "duplicate_statement"
+        ]
+      },
+      "actual": {
+        "decision": "duplicate",
+        "codes": [
+          "duplicate_statement"
+        ],
+        "suppressed": [],
+        "lines": 0
+      },
+      "ok": true
+    },
+    {
+      "id": "g02",
+      "group": "판정",
+      "title": "첫 명세서는 조용한 기준선",
+      "expected": {
+        "decision": "baseline",
+        "codes": [
+          "baseline"
+        ]
+      },
+      "actual": {
+        "decision": "baseline",
+        "codes": [
+          "baseline"
+        ],
+        "suppressed": [],
+        "lines": 0
+      },
+      "ok": true
+    },
+    {
+      "id": "g03",
+      "group": "판정",
+      "title": "첫 명세서라도 30일 안에 0원이고 확률 50% 이상이면 경보",
+      "expected": {
+        "decision": "alert",
+        "codes": [
+          "baseline_risk"
+        ]
+      },
+      "actual": {
+        "decision": "alert",
+        "codes": [
+          "baseline_risk"
+        ],
+        "suppressed": [],
+        "lines": 1
+      },
+      "ok": true
+    },
+    {
+      "id": "g04",
+      "group": "판정",
+      "title": "위험일이 2일 앞당겨짐 (임계 3일 미만) → 침묵",
+      "expected": {
+        "decision": "silence",
+        "codes": []
+      },
+      "actual": {
+        "decision": "silence",
+        "codes": [],
+        "suppressed": [],
+        "lines": 0
+      },
+      "ok": true
+    },
+    {
+      "id": "g05",
+      "group": "판정",
+      "title": "위험일이 3일 앞당겨짐 (임계 경계) → 경보",
+      "expected": {
+        "decision": "alert",
+        "codes": [
+          "zero_date_shift"
+        ]
+      },
+      "actual": {
+        "decision": "alert",
+        "codes": [
+          "zero_date_shift"
+        ],
+        "suppressed": [],
+        "lines": 1
+      },
+      "ok": true
+    },
+    {
+      "id": "g06",
+      "group": "판정",
+      "title": "위험일이 10일 늦춰짐 → 해결 한 줄",
+      "expected": {
+        "decision": "resolved",
+        "codes": [
+          "zero_date_later"
+        ]
+      },
+      "actual": {
+        "decision": "resolved",
+        "codes": [
+          "zero_date_later"
+        ],
+        "suppressed": [],
+        "lines": 1
+      },
+      "ok": true
+    },
+    {
+      "id": "g07",
+      "group": "판정",
+      "title": "새 정기결제 후보 첫 관측 → 경보",
+      "expected": {
+        "decision": "alert",
+        "codes": [
+          "new_recurring"
+        ]
+      },
+      "actual": {
+        "decision": "alert",
+        "codes": [
+          "new_recurring"
+        ],
+        "suppressed": [],
+        "lines": 1
+      },
+      "ok": true
+    },
+    {
+      "id": "g08",
+      "group": "판정",
+      "title": "이전에 잡힌 새 정기결제가 그대로 보임 → 침묵",
+      "expected": {
+        "decision": "silence",
+        "codes": []
+      },
+      "actual": {
+        "decision": "silence",
+        "codes": [],
+        "suppressed": [],
+        "lines": 0
+      },
+      "ok": true
+    },
+    {
+      "id": "g09",
+      "group": "판정",
+      "title": "요금 500원 인상 (금액 임계 1,000원 미만) → 침묵",
+      "expected": {
+        "decision": "silence",
+        "codes": []
+      },
+      "actual": {
+        "decision": "silence",
+        "codes": [],
+        "suppressed": [],
+        "lines": 0
+      },
+      "ok": true
+    },
+    {
+      "id": "g10",
+      "group": "판정",
+      "title": "요금 3,500원·25.9% 인상 → 경보",
+      "expected": {
+        "decision": "alert",
+        "codes": [
+          "price_hike"
+        ]
+      },
+      "actual": {
+        "decision": "alert",
+        "codes": [
+          "price_hike"
+        ],
+        "suppressed": [],
+        "lines": 1
+      },
+      "ok": true
+    },
+    {
+      "id": "g11",
+      "group": "판정",
+      "title": "월 저축 목표 새로 미달 → 경보",
+      "expected": {
+        "decision": "alert",
+        "codes": [
+          "savings_goal"
+        ]
+      },
+      "actual": {
+        "decision": "alert",
+        "codes": [
+          "savings_goal"
+        ],
+        "suppressed": [],
+        "lines": 1
+      },
+      "ok": true
+    },
+    {
+      "id": "g12",
+      "group": "판정",
+      "title": "저축 목표 0원 프로필에서는 저축 미달이 침묵",
+      "expected": {
+        "decision": "silence",
+        "codes": []
+      },
+      "actual": {
+        "decision": "silence",
+        "codes": [],
+        "suppressed": [],
+        "lines": 0
+      },
+      "ok": true
+    },
+    {
+      "id": "g13",
+      "group": "판정",
+      "title": "새 정기결제와 요금 인상이 함께 오면 근거 두 개",
+      "expected": {
+        "decision": "alert",
+        "codes": [
+          "new_recurring",
+          "price_hike"
+        ]
+      },
+      "actual": {
+        "decision": "alert",
+        "codes": [
+          "new_recurring",
+          "price_hike"
+        ],
+        "suppressed": [],
+        "lines": 2
+      },
+      "ok": true
+    },
+    {
+      "id": "g14",
+      "group": "판정",
+      "title": "거절한 해지 제안은 억제 목록에 남음",
+      "expected": {
+        "decision": "alert",
+        "codes": [
+          "zero_date_shift"
+        ],
+        "suppressed": [
+          "cancel:센텀 헬스클럽 자동결제"
+        ]
+      },
+      "actual": {
+        "decision": "alert",
+        "codes": [
+          "zero_date_shift"
+        ],
+        "suppressed": [
+          "cancel:센텀 헬스클럽 자동결제"
+        ],
+        "lines": 1
+      },
+      "ok": true
+    },
+    {
+      "id": "g15",
+      "group": "판정",
+      "title": "지문은 달라도 숫자가 같으면 침묵",
+      "expected": {
+        "decision": "silence",
+        "codes": []
+      },
+      "actual": {
+        "decision": "silence",
+        "codes": [],
+        "suppressed": [],
+        "lines": 0
+      },
+      "ok": true
+    },
+    {
+      "id": "g16",
+      "group": "판정",
+      "title": "60일 안에 0원에 닿는 날이 새로 생김 → 경보",
+      "expected": {
+        "decision": "alert",
+        "codes": [
+          "zero_date_new"
+        ]
+      },
+      "actual": {
+        "decision": "alert",
+        "codes": [
+          "zero_date_new"
+        ],
+        "suppressed": [],
+        "lines": 1
+      },
+      "ok": true
+    },
+    {
+      "id": "g17",
+      "group": "판정",
+      "title": "침묵 기준을 10일로 둔 프로필에서는 5일 앞당김도 침묵",
+      "expected": {
+        "decision": "silence",
+        "codes": []
+      },
+      "actual": {
+        "decision": "silence",
+        "codes": [],
+        "suppressed": [],
+        "lines": 0
+      },
+      "ok": true
+    },
+    {
+      "id": "p01",
+      "group": "개인화",
+      "title": "기본 프로필: 12월 명세서의 첫 제안은 납부일 변경",
+      "expected": {
+        "first_kind": "bill_date_shift"
+      },
+      "actual": {
+        "chosen": [
+          "bill_date_shift",
+          "spending_cap"
+        ],
+        "candidates": [
+          "bill_date_shift",
+          "spending_cap",
+          "spending_cap",
+          "cancel"
+        ],
+        "suppressed": false
+      },
+      "ok": true
+    },
+    {
+      "id": "p02",
+      "group": "개인화",
+      "title": "구독 해지 허용 프로필: 같은 명세서에서 첫 제안이 해지로 바뀜",
+      "expected": {
+        "first_kind": "cancel"
+      },
+      "actual": {
+        "chosen": [
+          "cancel",
+          "bill_date_shift"
+        ],
+        "candidates": [
+          "bill_date_shift",
+          "spending_cap",
+          "spending_cap",
+          "cancel"
+        ],
+        "suppressed": false
+      },
+      "ok": true
+    },
+    {
+      "id": "p03",
+      "group": "개인화",
+      "title": "주당 하한 50만 원 프로필: 지출 상한 후보가 사라짐",
+      "expected": {
+        "absent_kind": "spending_cap",
+        "absent_scope": "candidates"
+      },
+      "actual": {
+        "chosen": [
+          "bill_date_shift"
+        ],
+        "candidates": [
+          "bill_date_shift",
+          "cancel"
+        ],
+        "suppressed": false
+      },
+      "ok": true
+    },
+    {
+      "id": "p04",
+      "group": "개인화",
+      "title": "2월 명세서 기본 프로필: 위험이 임박해 해지를 한 번 여쭘",
+      "expected": {
+        "first_kind": "cancel"
+      },
+      "actual": {
+        "chosen": [
+          "cancel",
+          "plan_downgrade"
+        ],
+        "candidates": [
+          "spending_cap",
+          "spending_cap",
+          "plan_downgrade",
+          "plan_downgrade",
+          "plan_downgrade",
+          "cancel",
+          "cancel",
+          "cancel"
+        ],
+        "suppressed": false
+      },
+      "ok": true
+    },
+    {
+      "id": "p05",
+      "group": "개인화",
+      "title": "거절한 해지 제안은 2월 명세서에서도 다시 나오지 않음",
+      "expected": {
+        "absent_kind": "cancel",
+        "suppressed": true,
+        "absent_scope": "chosen"
+      },
+      "actual": {
+        "chosen": [
+          "plan_downgrade",
+          "spending_cap"
+        ],
+        "candidates": [
+          "spending_cap",
+          "spending_cap",
+          "plan_downgrade",
+          "plan_downgrade",
+          "plan_downgrade",
+          "cancel",
+          "cancel",
+          "cancel"
+        ],
+        "suppressed": true
+      },
+      "ok": true
+    },
+    {
+      "id": "d01",
+      "group": "예제 8장면",
+      "title": "첫 명세서 — 기준선 저장",
+      "expected": {
+        "decision": "baseline",
+        "notify_lines": 0
+      },
+      "actual": {
+        "run_id": "01-baseline",
+        "decision": "baseline",
+        "notify_lines": 0,
+        "event": "ev-01",
+        "kind": "statement",
+        "statement": "events/statement_2026-11-30.csv"
+      },
+      "ok": true
+    },
+    {
+      "id": "d02",
+      "group": "예제 8장면",
+      "title": "새 구독·인상·위험일 31일 앞당김 — 경보",
+      "expected": {
+        "decision": "alert",
+        "notify_lines": 9
+      },
+      "actual": {
+        "run_id": "02-alert",
+        "decision": "alert",
+        "notify_lines": 9,
+        "event": "ev-02",
+        "kind": "statement",
+        "statement": "events/statement_2026-12-31.csv"
+      },
+      "ok": true
+    },
+    {
+      "id": "d03",
+      "group": "예제 8장면",
+      "title": "사용자 승인 → 초안 발송",
+      "expected": {
+        "decision": "approved",
+        "notify_lines": 2
+      },
+      "actual": {
+        "run_id": "03-approve",
+        "decision": "approved",
+        "notify_lines": 2,
+        "event": "ev-03",
+        "kind": "approval",
+        "statement": null
+      },
+      "ok": true
+    },
+    {
+      "id": "d04",
+      "group": "예제 8장면",
+      "title": "위험일 28일 늦춰짐 — 해결 한 줄",
+      "expected": {
+        "decision": "resolved",
+        "notify_lines": 1
+      },
+      "actual": {
+        "run_id": "04-resolved",
+        "decision": "resolved",
+        "notify_lines": 1,
+        "event": "ev-04",
+        "kind": "statement",
+        "statement": "events/statement_2027-01-31.csv"
+      },
+      "ok": true
+    },
+    {
+      "id": "d05",
+      "group": "예제 8장면",
+      "title": "정정본 도착, 숫자 동일 — 0줄",
+      "expected": {
+        "decision": "silence",
+        "notify_lines": 0
+      },
+      "actual": {
+        "run_id": "05-silence",
+        "decision": "silence",
+        "notify_lines": 0,
+        "event": "ev-05",
+        "kind": "statement",
+        "statement": "events/statement_2027-01-31_reissue.csv"
+      },
+      "ok": true
+    },
+    {
+      "id": "d06",
+      "group": "예제 8장면",
+      "title": "같은 파일 재도착 — 미개입",
+      "expected": {
+        "decision": "duplicate",
+        "notify_lines": 0
+      },
+      "actual": {
+        "run_id": "06-duplicate",
+        "decision": "duplicate",
+        "notify_lines": 0,
+        "event": "ev-06",
+        "kind": "statement",
+        "statement": "events/statement_2027-01-31_reissue_resend.csv"
+      },
+      "ok": true
+    },
+    {
+      "id": "d07",
+      "group": "예제 8장면",
+      "title": "해지 제안 → 사용자 거절 기록",
+      "expected": {
+        "decision": "alert",
+        "notify_lines": 7
+      },
+      "actual": {
+        "run_id": "07-reject",
+        "decision": "alert",
+        "notify_lines": 7,
+        "event": "ev-07",
+        "kind": "statement",
+        "statement": "events/statement_2027-02-28.csv"
+      },
+      "ok": true
+    },
+    {
+      "id": "d08",
+      "group": "예제 8장면",
+      "title": "새 구독 경보, 거절한 해지는 재제안 없음",
+      "expected": {
+        "decision": "alert",
+        "notify_lines": 6
+      },
+      "actual": {
+        "run_id": "08-no-reproposal",
+        "decision": "alert",
+        "notify_lines": 6,
+        "event": "ev-08",
+        "kind": "statement",
+        "statement": "events/statement_2027-03-31.csv"
+      },
+      "ok": true
+    }
+  ]
+}

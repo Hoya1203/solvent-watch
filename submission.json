@@ -1,0 +1,99 @@
+{
+  "title": "Solvent Watch",
+  "titleEn": "Solvent Watch",
+  "team": "호야1203",
+  "statement": "본 산출물은 LangChain KR(랭체인코리아)이 주최하고 AIFactory(인공지능팩토리)가 주관하는 “2026 LangChain Personal Agent Hackathon”에 제출하기 위해 작성했습니다.",
+  "summary": "통장 명세서가 도착할 때마다 60일 현금흐름을 다시 계산하고, 사용자가 마지막으로 본 보고서와 비교해 결론이 실제로 달라졌을 때만 알리는 개인 현금흐름 감시자입니다. LangChain Deep Agents로 만들어졌으며, 변화가 없으면 notify.md를 0바이트로 남기고 아무 메시지도 보내지 않습니다. 경보일 때는 주간 지출 상한 카드와 납부일 변경·구독 해지 초안을 만들어 승인 대기에서 멈춥니다.",
+  "user": "아르바이트 급여일이 불규칙한 대학생 1인 — 예제 인물 김도윤(가상), 월 저축 목표 15만 원, 구독 해지는 마지막 수단",
+  "competition": {
+    "name": "2026 LangChain Personal Agent Hackathon",
+    "url": "https://aifactory.space/ko/competitions/9326",
+    "deadline": "2026-12-22T20:00:00+09:00",
+    "host": "LangChain KR(랭체인코리아) 주최, AIFactory(인공지능팩토리) 주관, 한빛앤·Braincrew 후원"
+  },
+  "repository": {
+    "url": "https://github.com/Hoya1203/solvent-watch",
+    "branch": "main",
+    "tag": "v1.1.0",
+    "fixedCommit": "ZIP 루트의 SOLVENT_WATCH_COMMIT.txt 참고"
+  },
+  "documents": [
+    { "label": "설명서 (10쪽 PDF)", "file": "docs/Solvent_Watch_Guide.pdf" },
+    { "label": "시연 영상 (2:34, 음성 해설·자막)", "file": "submission/demo.mp4" },
+    { "label": "나레이션 대본", "file": "submission/narration.json" },
+    { "label": "README", "file": "README.md" },
+    { "label": "구조도", "file": "docs/architecture.svg" },
+    { "label": "처리 절차도", "file": "docs/flow.svg" },
+    { "label": "화면 캡처", "file": "docs/shots/" },
+    { "label": "실행 기록 8건", "file": "runs/" },
+    { "label": "검증 세트 30건", "file": "eval/cases.json" },
+    { "label": "검증 세트 결과", "file": "eval/results.json" }
+  ],
+  "requirements": [
+    {
+      "name": "10쪽 설명서",
+      "done": true,
+      "note": "docs/Solvent_Watch_Guide.pdf — 표지, 개요, 서비스 구성, 화면과 실행 흐름, 변화 감시 기능, Deep Agents 활용, 대표 사례, 알림 판단과 통제, 개인화와 판단 정확성, 재현 방법과 한계"
+    },
+    {
+      "name": "3분 이내 영상",
+      "done": true,
+      "note": "submission/demo.mp4 — 2분 34.5초(154.5초), 1152x648, 한국어 음성 해설과 같은 문장의 자막, 레이저 포인터, 1.93MB. 음성은 speech 명령의 TTS(ko-kr-storyteller-9)로 만들었고, 장면은 실제 CLI 출력과 실행 산출물에서 렌더링. 배지로 실행 기록 재생·로컬 정책 모델임을 표시"
+    },
+    {
+      "name": "소스 저장소와 README, 예제 데이터, 실행 방법",
+      "done": true,
+      "note": "https://github.com/Hoya1203/solvent-watch — 합성 명세서 7개(scripts/make_example_data.py), pip install -r requirements.txt && python -m solvent_watch demo. API 키 없이 재현"
+    },
+    {
+      "name": "핵심 실행 기록 5건 이상",
+      "done": true,
+      "note": "runs/ 8건 — 기준선 1, 경보 3, 승인 실행 1, 해결 1, 침묵 1, 중복 1. 0바이트 notify.md 3건"
+    },
+    {
+      "name": "Deep Agents 단계, 기존 자산과 새 범위, 알려진 한계",
+      "done": true,
+      "note": "설명서 3·6·10쪽과 README"
+    },
+    {
+      "name": "팀명",
+      "done": true,
+      "note": "호야1203 (개인 참가)"
+    }
+  ],
+  "criteria": [
+    {
+      "name": "실제 유용성",
+      "points": 30,
+      "evidence": "명세서가 올 때마다 하던 30분 계산을 대신하고, 경보일 때 이번 주 지출 상한 카드와 승인만 하면 나가는 납부일 변경 초안을 한 장으로 제공"
+    },
+    {
+      "name": "판단 정확성",
+      "points": 25,
+      "evidence": "자체 검증 세트 30건 30/30 일치(판정 17, 개인화 5, 예제 8장면 8). 중복·기준선·임계 미만 변화에는 0줄, 해결은 한 줄"
+    },
+    {
+      "name": "작업 완수",
+      "points": 20,
+      "evidence": "Deep Agents 그래프가 읽기·계산·판정·해결책 탐색·카드·초안·승인 게이트까지 11개 도구로 연결. python -m solvent_watch demo로 API 키 없이 8개 장면 재현"
+    },
+    {
+      "name": "개인화",
+      "points": 15,
+      "evidence": "profile.json과 AGENTS.md의 값을 바꾸면 같은 명세서에서 첫 제안(납부일 변경→해지), 후보(지출 상한 제거), 침묵 기준이 달라짐. 개인화 검증 5/5"
+    },
+    {
+      "name": "통제·추적",
+      "points": 10,
+      "evidence": "interrupt_on으로 send_draft·cancel_subscription 승인 전 실행 금지, 승인 1건=영수증 1건, 거절 기록과 60일 재제안 금지. 실행마다 trace.json(LangSmith run 스키마)·trace.md·notify.md"
+    }
+  ],
+  "limits": [
+    "예제 명세서와 인물 김도윤은 모두 가상의 합성 데이터입니다(고정 시드, scripts/make_example_data.py). 실제 계좌나 실사용자 데이터에 대한 정확도는 측정하지 않았습니다.",
+    "LocalEffectAdapter는 실제 발송·해지 대신 수신자·본문·시각을 영수증으로 남깁니다. 실배포에서는 이메일·구독관리 어댑터로 교체해야 합니다.",
+    "기본 경로는 API 키 없이 재현되는 결정적 로컬 정책 모델입니다. SOLVENT_MODEL로 실제 LLM 경로를 실행할 수 있지만, 이 제출본의 실행 기록 8건은 로컬 경로로 만들었습니다.",
+    "현금 거래, 공동 지출, 카드 할부, 마이너스 통장은 모델에 없습니다. 소득은 반복 스트림과 일평균 배경 수입으로 단순화했습니다.",
+    "알림 채널은 파일과 명령줄 출력입니다. 카카오톡·메일 발송은 어댑터 교체로 붙일 수 있습니다.",
+    "검증 세트 30건과 정답은 예제와 겹치지 않게 자체 작성했습니다. LangSmith 웹 UI 화면은 이 제출본에서 확인하지 않았고, trace.json이 같은 스키마를 로컬에 남깁니다."
+  ]
+}
